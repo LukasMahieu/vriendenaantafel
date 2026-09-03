@@ -7,4 +7,16 @@ image: ../../images/kalender-2026-3-1.png
 ---
 OPEN RESTO
 
-Het weekend van 12 en 13 juni gaan de deuren van Aan Tafel weer open.
+Tijdens een Open Resto weekend gaan de deuren van Aan Tafel open voor iedereen. Ik kook een à la carte menu vol met de producten van dat moment. Kies voor je eigen favorieten of zet de tafel vol en deel alle smaken. Steeds welkom voor een diner op zaterdag of een lunch op zondag.
+
+📍Leermarkt 24, Mechelen
+
+Data:
+
+21.11 - 22.11
+
+19.12 - 20.12
+
+Reserveren via hier
+
+OPEN WORKSHOP
