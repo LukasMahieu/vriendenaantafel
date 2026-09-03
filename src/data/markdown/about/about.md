@@ -9,7 +9,7 @@ intro_content: Aan Tafel is een kookatelier gevestigd in het creatief atelier
 date: 2024-08-30
 title: Concept
 visie_title: Verhaal
-visie_image: ../../images/mijnkeuken_3.jpg
+visie_image: ../../images/whatsapp-image-2026-09-03-at-14.22.44.jpeg
 visie_content: Aan Tafel is begonnen als Vrienden aan Tafel waar ik, naast mijn
   job in restaurantkeukens, bij mensen thuis ging koken om mijn eigen stijl te
   vinden. Die heb ik ondertussen zeker gevonden. Puur, fris, verrassend en
