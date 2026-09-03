@@ -6,7 +6,7 @@ image: ../../images/whatsapp-image-2026-05-28-at-09.28.40.jpeg
 ---
 Het weekend van 12 en 13 juni gaan de deuren van Aan Tafel weer open. 
 
-Ik kook een à la carte menu vol met de lente!Kies voor je eigen favorieten of zet de tafel vol en deel alle smaken. Welkom voor een diner op zaterdag of een lunch op zondag.
+Ik kook een à la carte menu vol met de late zomer! Kies voor je eigen favorieten of zet de tafel vol en deel alle smaken. Welkom voor een diner op zaterdag of een lunch op zondag.
 
 📍Leermarkt 24, Mechelen
 
