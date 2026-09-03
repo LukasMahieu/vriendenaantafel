@@ -20,3 +20,17 @@ Data:
 Reserveren via hier
 
 OPEN WORKSHOP
+
+We duiken samen de keuken in en toveren met groenten op ons bord. We gaan samen op een klein avontuur met de fiets naar het veld, voor we terugkeren naar het atelier om te beginnen koken. 
+
+Meer info over de workshop en prijzen [hier](https://www.komaantafel.be/workshops-in-neon/)
+
+📍Leermarkt 24, Mechelen
+
+Data:
+
+20.9 14u-22u
+
+10.10 14u-22u
+
+Reserveren via hier
