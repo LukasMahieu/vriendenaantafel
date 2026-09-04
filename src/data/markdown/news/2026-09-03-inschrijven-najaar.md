@@ -17,7 +17,7 @@ Data:
 
 19.12 - 20.12
 
-Reserveren via hier
+Reserveren via [hier](https://forms.gle/AimhW21ciaoD6LwB8)
 
 OPEN WORKSHOP
 
