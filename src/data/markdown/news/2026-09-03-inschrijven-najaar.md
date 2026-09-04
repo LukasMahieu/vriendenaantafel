@@ -34,3 +34,5 @@ Data:
 10.10 14u-22u
 
 Reserveren via [hier](https://forms.gle/oeWM1iVyYzmFen2j9)
+
+Vul bij vragen het [contactformulier](https://www.komaantafel.be/#contact) in
