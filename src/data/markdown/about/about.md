@@ -24,5 +24,5 @@ keuken_content: >-
   hoe dichter, hoe beter!
 
 
-  Zo werkt Aan Tafel samen met de [Baarbeekhoeve](https://baarbeekhoeve.be/) in Muizen voor alle seizoensgroenten en met [Koolmees](https://koolmees.be/) voor zo veel mogelijk lokale handelaars voor vlees en vis. Duurzaamheid stel ik voorop door verplaatsingen en leveringen zo veel mogelijk met de fiets te doen. Daarom focus ik mij vooral op mijn stad, Mechelen.
+  Zo werkt Aan Tafel samen met de [Baarbeekhoeve](https://baarbeekhoeve.be/) in Muizen voor alle seizoensgroenten en vult leverancier [Koolmees](https://koolmees.be/) aan met droogvoeding. Duurzaamheid staat voorop, dus verplaatsingen en leveringen gebeuren zo veel mogelijk met de fiets.
 ---
