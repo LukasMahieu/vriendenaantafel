@@ -28,7 +28,7 @@ hoe_ziet_uit:
     Doe je graag een avondworkshop? Dan liggen de groentjes al klaar en beginnen we direct met koken in het atelier!
 
 
-    De lange workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober. Ben je buiten deze periode op zoek naar een uitgebreidere workshop met een natuur element? Laat het me weten en we bekijken het samen!
+    *De lange workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober. Ben je buiten deze periode op zoek naar een uitgebreidere workshop met een natuur element? Laat het me weten en we bekijken het samen!*
 voorwaarden:
   title: Praktisch
   image: ../../images/bart-lenaerts-aan-tafel-08.jpg
