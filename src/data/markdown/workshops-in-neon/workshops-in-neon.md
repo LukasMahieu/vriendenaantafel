@@ -14,27 +14,29 @@ gallery_images:
 hoe_ziet_uit:
   title: Hoe ziet een Workshop eruit?
   description: >-
-    We starten rond 14u met de fiets aan het atelier in Mechelen en vertrekken
+    We starten rond 13u met de fiets aan het atelier in Mechelen en vertrekken
     langs de Dijle richting de Baarbeekhoeve waar we een kijkje nemen op het
     veld en de groentjes uitkiezen waar we mee aan de slag gaan later. Onderweg
     terug naar Mechelen komen we misschien nog verborgen wildplukschatten
     tegen.   
 
 
-    Rond 17u komen we terug aan bij het atelier en gaan we aan de slag. We koken samen een drie gangen menu waar ik alle technieken die we gebruiken uitleg en toon hoe een gerecht op te bouwen met de dingen die voorhanden zijn. Along the way leren we smaakmakers maken die je ingemaakt voor een hele tijd kunt bewaren. We tafelen uitgebreid in de gezellige ruimte van [neon](https://www.deneon.be/), het creatief atelier waar Aan Tafel zijn intrek heeft, en degusteren al het lekkers dat we samen op tafel hebben gezet.
+    Rond 15u komen we terug aan bij het atelier en gaan we aan de slag. Along the way leren we smaakmakers maken die je ingemaakt voor een hele tijd kunt bewaren. We vullen drie potjes die jullie mee naar huis nemen, maar degusteren uiteraard ook al het lekkers in de gezellige ruimte van [neon](https://www.deneon.be/), het creatief atelier waar Aan Tafel zijn intrek heeft.
 
 
-    Doe je graag een avondworkshop? Dan liggen de groentjes al klaar en beginnen we direct met koken in het atelier!
+    Doe je liever een avondworkshop? Dan liggen de groentjes al klaar en beginnen we direct met koken in het atelier! We koken samen een driegangenmenu waar ik alle technieken die we gebruiken uitleg en toon hoe een gerecht op te bouwen met de dingen die voorhanden zijn.
 
 
-    *De lange workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober. Ben je buiten deze periode op zoek naar een uitgebreidere workshop met een natuur element? Laat het me weten en we bekijken het samen!*
+
+
+    *De workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober. Ben je buiten deze periode op zoek naar een uitgebreidere workshop met een natuur element? Laat het me weten en we bekijken het samen!*
 voorwaarden:
   title: Praktisch
   image: ../../images/bart-lenaerts-aan-tafel-08.jpg
   description: >-
     * Reservaties kunnen voor groepen van 6 tot 10 personen.
 
-    * De lange workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober
+    * De workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober
 
     * Kom je graag naar een Open Workshop? Kijk bij [nieuws](https://www.komaantafel.be/#nieuws) voor de aankomende evenementen. Of schrijf je meteen in via het [formulier](https://forms.gle/EM79SnpX4XFXadUe9)!
 
