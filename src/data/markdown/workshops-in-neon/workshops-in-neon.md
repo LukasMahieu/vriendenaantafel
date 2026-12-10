@@ -16,10 +16,9 @@ hoe_ziet_uit:
   description: >-
     We starten rond 14u met de fiets aan het atelier in Mechelen en vertrekken
     langs de Dijle richting de Baarbeekhoeve waar we een kijkje nemen op het
-    veld en de groentjes uitkiezen waar we mee aan de slag gaan later. We
-    stoppen onderweg in het Brughuis voor een koffie en om het menu te
-    bespreken. Onderweg terug naar Mechelen komen we misschien nog verborgen
-    wildplukschatten tegen.   
+    veld en de groentjes uitkiezen waar we mee aan de slag gaan later. Onderweg
+    terug naar Mechelen komen we misschien nog verborgen wildplukschatten
+    tegen.   
 
 
     Rond 17u komen we terug aan bij het atelier en gaan we aan de slag. We koken samen een drie gangen menu waar ik alle technieken die we gebruiken uitleg en toon hoe een gerecht op te bouwen met de dingen die voorhanden zijn. Along the way leren we smaakmakers maken die je ingemaakt voor een hele tijd kunt bewaren. We tafelen uitgebreid in de gezellige ruimte van [neon](https://www.deneon.be/), het creatief atelier waar Aan Tafel zijn intrek heeft, en degusteren al het lekkers dat we samen op tafel hebben gezet.
@@ -37,7 +36,7 @@ voorwaarden:
 
     * De lange workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober
 
-    * Kom je graag naar een Open Workshop? Kijk bij [nieuws](https://www.komaantafel.be/#nieuws) voor de aankomende evenementen.
+    * Kom je graag naar een Open Workshop? Kijk bij [nieuws](https://www.komaantafel.be/#nieuws) voor de aankomende evenementen. Of schrijf je meteen in via het [formulier](https://forms.gle/EM79SnpX4XFXadUe9)!
 
       *Schrijf je in op de [nieuwsbrief](http://eepurl.com/jtzqs6) en krijg als eerste te horen wanneer er een nieuwe Open Workshop wordt georganiseerd waar je je gewoon alleen kan inschrijven om deel te nemen.*
     * Bij reservatie betaal je 30% voorschot
