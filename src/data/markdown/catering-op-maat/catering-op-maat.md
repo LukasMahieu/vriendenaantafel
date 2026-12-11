@@ -22,5 +22,5 @@ voorwaarden:
 offerte_aanvragen:
   title: Offerte aanvragen
   description: Hoor je graag eens wat de opties zijn? Vraag een vrijblijvende
-    offerte aan via onze contactpagina
+    offerte aan via onze contactpagina.
 ---
