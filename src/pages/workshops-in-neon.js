@@ -232,24 +232,24 @@ export default function WorkshopsInNeon() {
             </div>
           )}
 
-          {/* Prijzen Section - Three blocks side by side */}
+          {/* Prijzen Section - Two blocks side by side */}
           <div>
             <h2 className="text-3xl md:text-4xl font-vat text-vat-red mb-12 text-center">
               Prijzen
             </h2>
 
-            <div className="grid md:grid-cols-3 gap-12">
-              {/* Hele dag option */}
+            <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+              {/* Dag option */}
               <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100">
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Hele dag
+                    Dag
                   </h3>
                   <p className="text-lg font-vat_smalltext text-vat-smalltext">
-                    14u-22u
+                    13u-17u
                   </p>
                   <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    85 euro pp
+                    80 euro pp
                   </p>
                 </div>
 
@@ -264,15 +264,15 @@ export default function WorkshopsInNeon() {
                     </div>
                     <div className="flex items-center">
                       <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">drankje brughuis</span>
+                      <span className="font-vat_smalltext text-vat-smalltext text-base">3 potjes ingemaakte groenten/fruit</span>
                     </div>
                     <div className="flex items-center">
                       <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">workshop</span>
+                      <span className="font-vat_smalltext text-vat-smalltext text-base">hapjes om alles te proeven</span>
                     </div>
                     <div className="flex items-center">
                       <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">diner</span>
+                      <span className="font-vat_smalltext text-vat-smalltext text-base">receptenboekje</span>
                     </div>
                     <div className="flex items-center">
                       <span className="text-vat-green mr-4 text-lg">•</span>
@@ -293,10 +293,10 @@ export default function WorkshopsInNeon() {
                     Avond
                   </h3>
                   <p className="text-lg font-vat_smalltext text-vat-smalltext">
-                    17u - 22u
+                    17u - 21u
                   </p>
                   <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    65 euro pp
+                    75 euro pp
                   </p>
                 </div>
 
@@ -322,27 +322,6 @@ export default function WorkshopsInNeon() {
                       <span className="font-vat_smalltext text-vat-smalltext text-base">aperitief</span>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Fiets option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100 h-fit">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Fiets
-                  </h3>
-                  <p className="text-lg font-vat_smalltext text-vat-smalltext">
-                    14u-17u
-                  </p>
-                  <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    25 euro pp
-                  </p>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <p className="font-vat_smalltext text-vat-smalltext text-center text-base leading-relaxed">
-                    Lukt het niet om zelf met de fiets deel te nemen aan de workshop? Huur dan een fiets via Aan Tafel om deel te nemen aan de workshop vanaf 14u.
-                  </p>
                 </div>
               </div>
             </div>

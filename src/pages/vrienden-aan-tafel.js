@@ -261,7 +261,7 @@ export default function VriendenAanTafel() {
                     3-gangenmenu
                   </h3>
                   <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    50 euro pp
+                    60 euro pp
                   </p>
                 </div>
 

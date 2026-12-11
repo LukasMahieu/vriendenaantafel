@@ -26,7 +26,7 @@ prijzen:
   title: Prijzen
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.31-5-.jpeg
   menu_price: Verrassingsmenu **3-gangen** met een huisgemaakte aperitief vooraf
-    is **58 euro** per persoon.
+    is **68 euro** per persoon.
   drinks_description: "*Er is een selectie aan lekkere (non-)alcoholische dranken
     aan schappelijke prijzen waaruit je de avond zelf kan kiezen.*"
 reserveren:
