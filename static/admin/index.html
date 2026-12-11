@@ -4,9 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Content Manager</title>
+  <meta name="robots" content="noindex" />
 </head>
 <body>
   <!-- Include the script that builds the page and powers Decap CMS -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Pinned version + SRI hash. To upgrade: bump the version and recompute the hash:
+       curl -s https://unpkg.com/decap-cms@X.Y.Z/dist/decap-cms.js | openssl dgst -sha384 -binary | base64 -->
+  <script
+    src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
+    integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D"
+    crossorigin="anonymous"
+  ></script>
 </body>
 </html>
