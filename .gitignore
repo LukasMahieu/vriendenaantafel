@@ -72,6 +72,3 @@ yarn-error.log
 # Yarn Integrity file
 .yarn-integrity
 yarn.lock
-
-# CLAUDE
-CLAUDE.md
