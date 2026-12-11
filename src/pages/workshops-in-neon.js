@@ -5,7 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 
-export default function WorkshopsInNeon() {
+export default function WorkshopsInNeon({ location }) {
   // Query for structured CMS content
   const data = useStaticQuery(graphql`
     query {
@@ -126,6 +126,7 @@ export default function WorkshopsInNeon() {
   return (
     <Layout>
       <SEO
+        pathname={location.pathname}
         title="Workshop in neon - Kookworkshops in het kookatelier"
         description="Leer koken in onze workshops in het kookatelier met focus op lokale ingrediënten en groenten"
         keywords="kookworkshops, kookatelier, leren koken, groenten, lokale ingrediënten"

@@ -4,7 +4,8 @@ import SEO from '../components/SEO';
 
 const NotFound = () => (
   <Layout>
-    <SEO 
+    <SEO
+      noindex
       title="Pagina niet gevonden"
       description="De pagina die u zoekt bestaat niet. Ga terug naar de homepagina van Aan Tafel."
     />

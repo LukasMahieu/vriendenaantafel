@@ -5,7 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 
-export default function AanTafelInNeon() {
+export default function AanTafelInNeon({ location }) {
   // Query for structured CMS content
   const data = useStaticQuery(graphql`
     query {
@@ -133,7 +133,8 @@ export default function AanTafelInNeon() {
   return (
     <Layout>
       <SEO
-        title={`${frontmatter?.title} - ${frontmatter?.subtitle}` || "Aan Tafel in neon - Dineren in het kookatelier"}
+        pathname={location.pathname}
+        title={frontmatter?.title && frontmatter?.subtitle ? `${frontmatter.title} - ${frontmatter.subtitle}` : "Aan Tafel in neon - Dineren in het kookatelier"}
         description="Dineer in ons sfeervolle kookatelier en ervaar een unieke culinaire avond"
         keywords="kookatelier, dineren, culinaire ervaring, Mechelen"
       />

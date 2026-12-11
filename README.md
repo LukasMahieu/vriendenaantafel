@@ -1,3 +1,3 @@
 # Description
 
-www.vriendenaantafel.be
+www.komaantafel.be

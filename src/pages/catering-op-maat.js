@@ -5,7 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 
-export default function CateringOpMaat() {
+export default function CateringOpMaat({ location }) {
   // Query for structured CMS content
   const data = useStaticQuery(graphql`
     query {
@@ -83,6 +83,7 @@ export default function CateringOpMaat() {
   return (
     <Layout>
       <SEO
+        pathname={location.pathname}
         title="Catering op maat - Catering voor kleine groepen"
         description="Professionele catering service op maat voor al uw evenementen met lokale, verse ingrediënten"
         keywords="catering, evenementen, op maat, lokale ingrediënten, Mechelen"

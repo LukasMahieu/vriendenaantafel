@@ -19,10 +19,3 @@ Content-Security-Policy = "frame-ancestors 'self' *.youcanbook.me *.ycb.me; fram
 for = "/static/*"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
-
-# Redirects
-[[redirects]]
-from = "https://www.vriendenaantafel.be/*"
-to = "https://www.komaantafel.be/:splat"
-status = 301
-force = true

@@ -13,12 +13,18 @@ module.exports = {
   siteMetadata: {
     title: "Aan Tafel",
     description: "Lokaal koken met veel groenten. Ontdek onze culinaire diensten: kok aan huis, dineren in ons keukenatelier, workshops en catering op maat in Mechelen.",
-    siteUrl: "https://www.aantafel.be",
+    siteUrl: "https://www.komaantafel.be",
     image: "/images/og-image.jpg",
     instagramUsername: "@vriendenaantafel"
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        excludes: [`/404/`, `/404.html`, `/dev-404-page/`],
+      },
+    },
     `gatsby-plugin-image`,
     `gatsby-plugin-sharp`,
     `gatsby-transformer-sharp`,

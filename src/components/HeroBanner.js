@@ -41,6 +41,9 @@ const HeroBanner = () => {
       {/* Clean white background */}
       <div className="absolute inset-0 bg-white z-10"></div>
 
+      {/* Main heading for search engines and screen readers; the logo is the visual heading */}
+      <h1 className="sr-only">Aan Tafel - Kok aan huis, kookworkshops en catering in Mechelen</h1>
+
       {/* Content - Plain Image */}
       <div className="relative z-20 flex items-center justify-center w-full h-full px-4 py-8">
         {logoImage && (

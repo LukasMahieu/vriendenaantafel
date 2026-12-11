@@ -8,7 +8,33 @@ import AboutSection from '../components/AboutSection';
 import NewsSection from '../components/NewsSection';
 import ContactSection from '../components/ContactSection';
 
-export default function Index() {
+// Structured data for Google (local business info). The address is the
+// kitchen studio; the registered office (Schuttersvest 86) stays in the footer.
+const businessStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Aan Tafel',
+  alternateName: 'Vrienden aan Tafel',
+  legalName: 'Vrienden aan Tafel',
+  vatID: 'BE0793216708',
+  url: 'https://www.komaantafel.be/',
+  image: 'https://www.komaantafel.be/images/og-image.jpg',
+  logo: 'https://www.komaantafel.be/images/og-image.jpg',
+  description:
+    'Lokaal en seizoensgebonden koken met veel groenten: kok aan huis, dineren en kookworkshops in het kookatelier, en catering op maat in Mechelen.',
+  email: 'vriendenaantafel@outlook.be',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Leermarkt 24',
+    postalCode: '2800',
+    addressLocality: 'Mechelen',
+    addressCountry: 'BE',
+  },
+  areaServed: 'Mechelen',
+  sameAs: ['https://www.instagram.com/vriendenaantafel/'],
+};
+
+export default function Index({ location }) {
   const [showHeader, setShowHeader] = useState(false);
 
   useEffect(() => {
@@ -53,7 +79,9 @@ export default function Index() {
   return (
     <Layout isHomePage={true}>
       <SEO
-        title="Aan Tafel"
+        pathname={location.pathname}
+        title="Aan Tafel - Kok aan huis, kookworkshops en catering in Mechelen"
+        structuredData={businessStructuredData}
         description="Ontdek onze culinaire diensten: kok aan huis, dineren in ons kookatelier, workshops en catering op maat. Lokaal en seizoensgebonden koken in Mechelen."
         keywords="aan tafel, kok aan huis, kookatelier, kookworkshops, catering, Mechelen, lokaal koken, seizoensgebonden, groenten"
       />

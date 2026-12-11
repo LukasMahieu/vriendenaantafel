@@ -5,7 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 
-export default function VriendenAanTafel() {
+export default function VriendenAanTafel({ location }) {
   // Query for structured CMS content
   const data = useStaticQuery(graphql`
     query {
@@ -117,6 +117,7 @@ export default function VriendenAanTafel() {
   return (
     <Layout>
       <SEO
+        pathname={location.pathname}
         title="Vrienden aan Tafel - Kok aan huis"
         description="Persoonlijke kok aan huis service voor uw evenementen in en rond Mechelen"
         keywords="kok aan huis, persoonlijke chef, catering Mechelen"

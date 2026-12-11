@@ -2,10 +2,11 @@ import React from 'react';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 
-export default function Privacy ({ }) {
+export default function Privacy({ location }) {
     return (
         <main>
-            <SEO 
+            <SEO
+              pathname={location.pathname}
               title="Privacyverklaring"
               description="Lees hoe Aan Tafel omgaat met uw persoonlijke gegevens en privacy. Transparante informatie over gegevensbescherming."
               keywords="privacy, gegevensbescherming, GDPR, persoonsgegevens"

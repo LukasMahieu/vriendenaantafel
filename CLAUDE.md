@@ -6,7 +6,7 @@ Website for **Aan Tafel / Vrienden aan Tafel** (a culinary business in Mechelen:
 
 - **Gatsby 5** static site with React 18, Tailwind CSS 3 (via `gatsby-plugin-postcss`), `react-helmet` for SEO.
 - **Decap CMS** (formerly Netlify CMS) at `/admin`, using the GitHub backend on `LukasMahieu/vriendenaantafel`, branch **`master`**. Edits made in the CMS are committed straight to `master` (the "Update … Content" commits), so **pull before you start working**.
-- **Netlify** builds on push to `master` (`npm run build` → `public/`). Config is in `netlify.toml`: Node 22, security headers/CSP (allows YouCanBook.me frames), and a 301 redirect from `vriendenaantafel.be` to `komaantafel.be`.
+- **Netlify** builds on push to `master` (`npm run build` → `public/`). Config is in `netlify.toml`: Node 22, security headers/CSP (allows YouCanBook.me frames).
 - The CMS page is a plain static file, `static/admin/index.html`. It loads the standalone `decap-cms` bundle from unpkg, **pinned to an exact version with an SRI hash** (the upgrade recipe is in the file). It is deliberately *not* bundled via `gatsby-plugin-decap-cms`/`decap-cms-app`: Decap ≥3.7 is compiled against React 19, which crashes against this site's React 18.
 
 ## Commands
@@ -27,7 +27,7 @@ There are no tests. To verify a change, run `npm run build`. A clean build print
 ```
 gatsby-config.js        siteMetadata (title, siteUrl, OG image) + plugins
 static/admin/           Decap CMS: config.yml (collections schema) + index.html (pinned decap-cms from unpkg + SRI)
-static/favicon.png
+static/favicon.png, static/robots.txt, static/images/og-image.jpg (1200×630 link-preview image)
 src/pages/              one file per route (file-based routing)
   index.js              home: HeroBanner → ActivityIconsSimple → AboutSection → NewsSection → ContactSection
   vrienden-aan-tafel.js, aan-tafel-in-neon.js, workshops-in-neon.js, catering-op-maat.js
@@ -36,7 +36,7 @@ src/pages/              one file per route (file-based routing)
 src/components/
   layout/Layout.js      wraps pages; header is fixed on subpages; on home (isHomePage) index.js renders a sticky header that appears once #activities scrolls into view
   layout/Header.js, layout/Footer.js (footer contact details are hardcoded)
-  SEO.js                Helmet meta/OG tags, defaults from siteMetadata
+  SEO.js                Helmet meta/OG tags + JSON-LD. Every page must pass `pathname={location.pathname}` (sets the canonical/og:url); `noindex` for pages that shouldn't be indexed
   StyledMarkdown.js     react-markdown with site styling; use it for CMS markdown fields
   NewsSection.js        lists src/data/markdown/news/*.md, newest first; modal shows remark HTML (dangerouslySetInnerHTML)
   ContactSection.js     contact form, POSTs to formbold.com
@@ -63,9 +63,16 @@ dist/output.css         legacy, not referenced anywhere
 - Remaining `npm audit` findings come from inside Gatsby's build/dev tooling (graphql-codegen, sharp, webpack-dev-middleware, serialize-javascript) and have no non-breaking fix. Nothing from them is shipped to visitors.
 - React stays on 18 for now. Moving to React 19 means replacing `react-helmet` with Gatsby's built-in Head API first.
 
+## SEO
+
+- `gatsby-plugin-sitemap` generates `/sitemap-index.xml` (404 excluded); `robots.txt` points to it and disallows `/admin/`.
+- The homepage has a visually hidden `<h1>` (HeroBanner) and `LocalBusiness` JSON-LD (in `src/pages/index.js`).
+- A title that contains "Aan Tafel" is used as-is; otherwise SEO appends " | Aan Tafel".
+
 ## Conventions
 
 - Style with Tailwind utility classes and the `vat-*` palette. Don't hardcode colours.
 - Use `gatsby-plugin-image` (`GatsbyImage`/`StaticImage`) for images.
 - User-facing text is in Dutch.
-- Domain naming is mixed: siteMetadata.siteUrl is `aantafel.be`, Netlify redirects to `komaantafel.be`, and the README says `vriendenaantafel.be`. Check which one is canonical before changing SEO/URLs.
+- The live domain is **`https://www.komaantafel.be`** (siteMetadata.siteUrl). `aantafel.be` is NOT ours (it's a parked domain for sale) and `vriendenaantafel.be` no longer exists: never use either in URLs.
+- Addresses: the kitchen studio, where customers go, is **Leermarkt 24, 2800 Mechelen** (used in structured data and news). **Schuttersvest 86** is the registered office address, which the footer must legally show. Don't "fix" one into the other.
