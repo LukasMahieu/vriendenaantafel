@@ -1,4 +1,13 @@
+const path = require('path');
+
 module.exports = {
+  // `gatsby develop` does not serve .html files from static/, so serve the CMS page explicitly.
+  // (In production Netlify serves static/admin/index.html at /admin/ directly.)
+  developMiddleware: (app) => {
+    app.get(['/admin', '/admin/'], (req, res) => {
+      res.sendFile(path.join(__dirname, 'static/admin/index.html'));
+    });
+  },
   siteMetadata: {
     title: "Aan Tafel",
     description: "Lokaal koken met veel groenten. Ontdek onze culinaire diensten: kok aan huis, dineren in ons keukenatelier, workshops en catering op maat in Mechelen.",
