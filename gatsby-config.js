@@ -4,8 +4,10 @@ module.exports = {
   // `gatsby develop` does not serve .html files from static/, so serve the CMS page explicitly.
   // (In production Netlify serves static/admin/index.html at /admin/ directly.)
   developMiddleware: (app) => {
-    app.get(['/admin', '/admin/'], (req, res) => {
-      res.sendFile(path.join(__dirname, 'static/admin/index.html'));
+    // Express matches /admin and /admin/ alike, so check the raw path for the trailing slash.
+    app.get('/admin', (req, res) => {
+      if (!req.path.endsWith('/')) return res.redirect(302, '/admin/');
+      return res.sendFile(path.join(__dirname, 'static/admin/index.html'));
     });
   },
   siteMetadata: {
