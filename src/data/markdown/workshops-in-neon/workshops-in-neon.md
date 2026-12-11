@@ -38,9 +38,9 @@ voorwaarden:
 
     * De workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober
 
-    * Kom je graag naar een Open Workshop? Kijk bij [nieuws](https://www.komaantafel.be/#nieuws) voor de aankomende evenementen. Of schrijf je meteen in via het [formulier](https://forms.gle/EM79SnpX4XFXadUe9)!
+    * Kom je graag alleen of met twee naar een workshop? Dan is de Open Workshop iets voor jou! Dit is steeds een dag workshop. Kijk bij nieuws voor de aankomende evenementen. Of schrijf je meteen in via het [formulier](https://forms.gle/EM79SnpX4XFXadUe9)!
 
-      *Schrijf je in op de [nieuwsbrief](http://eepurl.com/jtzqs6) en krijg als eerste te horen wanneer er een nieuwe Open Workshop wordt georganiseerd waar je je gewoon alleen kan inschrijven om deel te nemen.*
+      *Schrijf je in op de [nieuwsbrief](http://eepurl.com/jtzqs6) en krijg als eerste te horen wanneer er een nieuwe Open Workshop wordt georganiseerd.*
     * Bij reservatie betaal je 30% voorschot
 
       *Ik werk met een voorschot om de reservatie te bevestigen en om laattijdige annulatie te dekken. Je kan tot vijf dagen voor de reservatie kosteloos annuleren.*
