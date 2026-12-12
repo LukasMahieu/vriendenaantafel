@@ -1,5 +1,5 @@
 ---
-title: Inschrijven najaar
+title: Inschrijven najaar 2026
 date: 2026-09-03T17:11:00.000+02:00
 summary: Wil je je inschrijven voor een Open Workshop of een tafel reserveren
   tijdens een Open Resto weekend?
