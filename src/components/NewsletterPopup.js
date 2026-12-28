@@ -31,6 +31,16 @@ const NewsletterPopup = ({ email = '', name = '', message, onClose }) => {
     };
   }, [onClose]);
 
+  // Mailchimp's thank-you page has a "back to the website" button. That would load
+  // this site inside the popup, so close the popup instead.
+  const handleResultLoad = (e) => {
+    try {
+      if (e.target.contentWindow.location.host === window.location.host) onClose();
+    } catch (error) {
+      // Still on Mailchimp: the browser doesn't let us read its address
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
       {/* Backdrop: clicking next to the popup closes it */}
@@ -100,6 +110,7 @@ const NewsletterPopup = ({ email = '', name = '', message, onClose }) => {
         <iframe
           name="newsletter-result"
           title="Antwoord van Mailchimp"
+          onLoad={handleResultLoad}
           className={submitted ? 'w-full h-[34rem] min-h-0 shrink border-0' : 'hidden'}
         />
 
