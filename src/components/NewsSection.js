@@ -117,6 +117,11 @@ const NewsSection = () => {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [selectedArticle]);
 
+  // Popup layout: tall and square images sit next to the text, wide ones above it
+  const popupImage = selectedArticle?.largeImage;
+  const imageRatio = popupImage ? popupImage.width / popupImage.height : 1;
+  const sideBySide = Boolean(popupImage) && imageRatio <= 1.2;
+
   return (
     <section id="nieuws" className="pt-48 pb-32 bg-white scroll-mt-24">
       <div className="container mx-auto px-4">
@@ -279,7 +284,7 @@ const NewsSection = () => {
             aria-modal="true"
             aria-labelledby="article-title"
             className={`relative bg-white rounded-xl shadow-lg w-full max-h-[90vh] overflow-hidden flex ${
-              selectedArticle.largeImage ? 'max-w-5xl' : 'max-w-2xl'
+              sideBySide ? 'max-w-5xl' : 'max-w-2xl'
             }`}
           >
             {/* Close Button */}
@@ -294,38 +299,44 @@ const NewsSection = () => {
               </svg>
             </button>
 
-            {/* Mobile: image above the text. Desktop: image stays in view next to the text. */}
-            <div className={`w-full overflow-y-auto ${selectedArticle.largeImage ? 'md:grid md:grid-cols-2' : ''}`}>
+            {/* Mobile and wide images: image above the text, scrolling together.
+                Desktop with a tall image: the popup is exactly as high as the image and only the text scrolls. */}
+            <div className={`w-full overflow-y-auto ${sideBySide ? 'md:flex md:overflow-hidden' : ''}`}>
               {selectedArticle.largeImage && (
-                <div className="md:sticky md:top-0 md:self-start">
+                <div
+                  className={sideBySide ? 'md:flex-none md:w-[var(--image-width)]' : ''}
+                  style={{ '--image-width': `min(50%, calc(90vh * ${imageRatio}))` }}
+                >
                   <GatsbyImage
                     image={selectedArticle.largeImage}
                     alt={selectedArticle.title}
-                    className="block w-full md:max-h-[90vh]"
+                    className="block w-full"
                     objectFit="contain"
                   />
                 </div>
               )}
 
-              <div className="p-6 md:p-10 md:pt-16">
-                <h1 id="article-title" className="text-3xl lg:text-4xl font-vat text-vat-purple mb-3">
-                  {selectedArticle.title}
-                </h1>
-                <p className="text-sm font-vat_smalltext text-vat-green mb-8">
-                  Geplaatst op {selectedArticle.date}
-                </p>
+              <div className={sideBySide ? 'md:relative md:flex-1' : ''}>
+                <div className={`p-6 md:p-10 md:pt-16 ${sideBySide ? 'md:absolute md:inset-0 md:overflow-y-auto' : ''}`}>
+                  <h1 id="article-title" className="text-3xl lg:text-4xl font-vat text-vat-purple mb-3">
+                    {selectedArticle.title}
+                  </h1>
+                  <p className="text-sm font-vat_smalltext text-vat-green mb-8">
+                    Geplaatst op {selectedArticle.date}
+                  </p>
 
-                {/* Article Body */}
-                <div
-                  className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed break-words
-                    [&_p]:mb-4
-                    [&_:is(h1,h2,h3)]:font-vat [&_:is(h1,h2,h3)]:text-2xl [&_:is(h1,h2,h3)]:text-vat-red [&_:is(h1,h2,h3)]:mt-10 [&_:is(h1,h2,h3)]:mb-3
-                    [&>:first-child]:mt-0
-                    [&_a]:text-vat-linktext [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4
-                    [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
-                    [&_li]:mb-1 [&_li::marker]:text-vat-green"
-                  dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
-                />
+                  {/* Article Body */}
+                  <div
+                    className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed break-words
+                      [&_p]:mb-4
+                      [&_:is(h1,h2,h3)]:font-vat [&_:is(h1,h2,h3)]:text-2xl [&_:is(h1,h2,h3)]:text-vat-red [&_:is(h1,h2,h3)]:mt-10 [&_:is(h1,h2,h3)]:mb-3
+                      [&>:first-child]:mt-0
+                      [&_a]:text-vat-linktext [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4
+                      [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
+                      [&_li]:mb-1 [&_li::marker]:text-vat-green"
+                    dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
+                  />
+                </div>
               </div>
             </div>
           </div>
