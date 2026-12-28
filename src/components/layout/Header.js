@@ -112,7 +112,7 @@ const Header = () => {
               href="/#nieuws"
               className="text-vat-purple hover:text-vat-yellow transition-colors duration-300 py-2 font-medium"
             >
-              Nieuws
+              Evenementen
             </a>
           </li>
           <li>
@@ -210,7 +210,7 @@ const Header = () => {
                 className="block py-2 text-vat-smalltext hover:text-vat-linktext transition-colors duration-300 font-vat_smalltext"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Nieuws
+                Evenementen
               </a>
               <a
                 href="/#contact"
