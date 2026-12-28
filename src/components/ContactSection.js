@@ -113,7 +113,7 @@ const ContactSection = () => {
                     Nieuwsbrief
                   </h3>
                   <p className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed mb-6">
-                    Als eerste op de hoogte van nieuwe data voor Open Resto en workshops?
+                    Blijf op de hoogte van alle evenementen in het atelier!
                   </p>
                   <a
                     href={NEWSLETTER_URL}
