@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
 
+// Mailchimp sign-up page; MERGE0 is its email field and can be prefilled via the URL
+const NEWSLETTER_URL =
+  'https://komaantafel.us2.list-manage.com/subscribe?u=a50268e9d6f55dcad8b0d5de3&id=72cd968600';
+
 const ContactSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [formStatus, setFormStatus] = useState('');
+  const [newsletterEmail, setNewsletterEmail] = useState('');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -25,6 +30,7 @@ const ContactSection = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
+    setNewsletterEmail('');
 
     try {
       const formData = new FormData(e.target);
@@ -35,6 +41,9 @@ const ContactSection = () => {
 
       if (response.ok) {
         setFormStatus('success');
+        if (formData.get('nieuwsbrief')) {
+          setNewsletterEmail(formData.get('email'));
+        }
         e.target.reset();
       } else {
         setFormStatus('error');
@@ -94,6 +103,24 @@ const ContactSection = () => {
                       </p>
                     </div>
                   </div>
+                </div>
+
+                {/* Newsletter */}
+                <div className="bg-white p-8 rounded-xl shadow-sm">
+                  <h3 className="text-2xl font-vat text-vat-purple mb-4">
+                    Nieuwsbrief
+                  </h3>
+                  <p className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed mb-6">
+                    Als eerste op de hoogte van nieuwe data voor Open Resto en workshops?
+                  </p>
+                  <a
+                    href={NEWSLETTER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-vat-purple text-white py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                  >
+                    Schrijf je in
+                  </a>
                 </div>
 
               </div>
@@ -197,6 +224,19 @@ const ContactSection = () => {
                     </label>
                   </div>
 
+                  <div className="flex items-start">
+                    <input
+                      type="checkbox"
+                      name="nieuwsbrief"
+                      id="nieuwsbrief"
+                      value="Ja"
+                      className="mt-1 mr-3"
+                    />
+                    <label htmlFor="nieuwsbrief" className="text-sm font-vat_smalltext text-gray-600">
+                      Ik wil me graag inschrijven op de nieuwsbrief.
+                    </label>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
@@ -204,6 +244,22 @@ const ContactSection = () => {
                   >
                     {formStatus === 'sending' ? 'Bezig met verzenden...' : 'Verstuur bericht'}
                   </button>
+
+                  {newsletterEmail && (
+                    <div className="p-4 border border-vat-purple rounded-lg text-center">
+                      <p className="font-vat_smalltext text-vat-smalltext mb-4">
+                        Je bericht is verzonden. Nog één stap voor de nieuwsbrief:
+                      </p>
+                      <a
+                        href={`${NEWSLETTER_URL}&MERGE0=${encodeURIComponent(newsletterEmail)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block bg-vat-purple text-white py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                      >
+                        Bevestig je inschrijving
+                      </a>
+                    </div>
+                  )}
                 </form>
               </div>
             </div>
