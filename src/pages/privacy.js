@@ -19,7 +19,7 @@ export default function Privacy({ location }) {
                     <p>
                         <h1 className="font-vat">PERSOONSGEGEVENS DIE WORDEN VERWERKT</h1>
 
-                        Aan Tafel kan persoonsgegevens over u verwerken, doordat u gebruik maakt van de diensten van Vrienden aan Tafel, en/of omdat u deze zelf bij het invullen van een contactformulier op de website aan Vrienden aan Tafel verstrekt. Vrienden aan Tafel kan de volgende persoonsgegevens verwerken:
+                        Aan Tafel kan persoonsgegevens over u verwerken, doordat u gebruik maakt van de diensten van Aan Tafel, en/of omdat u deze zelf bij het invullen van een contactformulier op de website aan Aan Tafel verstrekt. Aan Tafel kan de volgende persoonsgegevens verwerken:
                         <br/>
                         <ul>
                             <li>- Uw voor- en achternaam</li>
@@ -33,7 +33,7 @@ export default function Privacy({ location }) {
                         Aan Tafel verwerkt uw persoonsgegevens om schriftelijk contact met u op te kunnen nemen als u daar om verzoekt.
                         <br/>
 
-                        Daarnaast kan Vrienden aan Tafel uw persoonsgegevens gebruiken in het kader van het uitvoeren van een met u gesloten overeenkomst. 
+                        Daarnaast kan Aan Tafel uw persoonsgegevens gebruiken in het kader van het uitvoeren van een met u gesloten overeenkomst. 
 
                         <br/>
                     </p>
@@ -55,7 +55,7 @@ export default function Privacy({ location }) {
                     <p className="pt-10">
                         <h1 className="font-vat">IN KAART BRENGEN WEBSITEBEZOEK</h1>
 
-                        Op de website van Vrienden aan Tafel worden algemene bezoekgegevens bijgehouden, waaronder het IP-adres van uw computer en het tijdstip van opvraging en gegevens die uw browser meestuurt. Deze gegevens worden gebruikt voor analyses van bezoek- en klikgedrag op de website. 
+                        Op de website van Aan Tafel worden algemene bezoekgegevens bijgehouden, waaronder het IP-adres van uw computer en het tijdstip van opvraging en gegevens die uw browser meestuurt. Deze gegevens worden gebruikt voor analyses van bezoek- en klikgedrag op de website. 
                         
                         <br/>
                         Aan Tafel gebruikt deze informatie om de werking van de website te verbeteren. Deze gegevens worden zo veel mogelijk geanonimiseerd en worden niet aan derden verstrekt. 
@@ -65,19 +65,22 @@ export default function Privacy({ location }) {
                     <p className="pt-10">
                         <h1 className="font-vat">GEGEVENS INZIEN, AANPASSEN OF VERWIJDEREN</h1>
 
-                        U heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te verwijderen. U kunt een verzoek tot inzage, correctie of verwijdering sturen naar komaantafel@outlook.be. Vrienden aan Tafel zal zo snel mogelijk op uw verzoek reageren.      
+                        U heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te verwijderen. U kunt een verzoek tot inzage, correctie of verwijdering sturen naar komaantafel@outlook.be. Aan Tafel zal zo snel mogelijk op uw verzoek reageren.      
 
                         <br/>
                     </p>
                     <p className="pt-10">
                         <h1 className="font-vat">BEVEILIGEN</h1>
 
-                        Aan Tafel neemt de bescherming van uw gegevens serieus en neemt passende maatregelen om misbruik, verlies, onbevoegde toegang, ongewenste openbaarmaking en ongeoorloofde wijziging tegen te gaan. De website van Vrienden aan Tafel maakt gebruik van een betrouwbaar SSL Certificaat om te borgen dat uw persoonsgegevens niet in verkeerde handen vallen.    
+                        Aan Tafel neemt de bescherming van uw gegevens serieus en neemt passende maatregelen om misbruik, verlies, onbevoegde toegang, ongewenste openbaarmaking en ongeoorloofde wijziging tegen te gaan. De website van Aan Tafel maakt gebruik van een betrouwbaar SSL Certificaat om te borgen dat uw persoonsgegevens niet in verkeerde handen vallen.    
 
                         <br/>
 
-                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Vrienden aan Tafel verzamelde persoonsgegevens, neem dan contact met Vrienden aan Tafel op via komaantafel@outlook.be. www.komaantafel.be is een website van Vrienden aan Tafel. Vrienden aan Tafel is als volgt te bereiken:
+                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Aan Tafel verzamelde persoonsgegevens, neem dan contact met Aan Tafel op via komaantafel@outlook.be. www.komaantafel.be is een website van Aan Tafel. Aan Tafel is als volgt te bereiken:
 
+                        <br/>
+                        <br/>
+                        Line De Broeck (Aan Tafel)
                         <br/>
                         <br/>
                         Vestigingsadres: Schuttersvest 86 Mechelen

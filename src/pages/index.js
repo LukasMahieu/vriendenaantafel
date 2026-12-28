@@ -15,7 +15,7 @@ const businessStructuredData = {
   '@type': 'LocalBusiness',
   name: 'Aan Tafel',
   alternateName: 'Vrienden aan Tafel',
-  legalName: 'Vrienden aan Tafel',
+  legalName: 'Line De Broeck',
   vatID: 'BE0793216708',
   url: 'https://www.komaantafel.be/',
   image: 'https://www.komaantafel.be/images/og-image.jpg',
