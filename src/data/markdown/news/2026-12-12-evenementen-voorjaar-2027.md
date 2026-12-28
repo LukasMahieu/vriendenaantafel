@@ -11,7 +11,7 @@ Tijdens een Open Resto weekend gaan de deuren van Aan Tafel open voor iedereen. 
 
 Data:
 
-9.01-10.10 (vast menu)
+9.01-10.01 (vast menu)
 
 20.02-21.02
 
