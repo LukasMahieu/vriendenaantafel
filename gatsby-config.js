@@ -15,7 +15,7 @@ module.exports = {
     description: "Lokaal koken met veel groenten. Ontdek onze culinaire diensten: kok aan huis, dineren in ons keukenatelier, workshops en catering op maat in Mechelen.",
     siteUrl: "https://www.komaantafel.be",
     image: "/images/og-image.jpg",
-    instagramUsername: "@vriendenaantafel"
+    instagramUsername: "@kom.aan.tafel"
   },
   plugins: [
     `gatsby-plugin-react-helmet`,

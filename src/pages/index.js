@@ -31,7 +31,7 @@ const businessStructuredData = {
     addressCountry: 'BE',
   },
   areaServed: 'Mechelen',
-  sameAs: ['https://www.instagram.com/vriendenaantafel/'],
+  sameAs: ['https://www.instagram.com/kom.aan.tafel/'],
 };
 
 export default function Index({ location }) {

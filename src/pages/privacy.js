@@ -76,7 +76,7 @@ export default function Privacy({ location }) {
 
                         <br/>
 
-                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Vrienden aan Tafel verzamelde persoonsgegevens, neem dan contact met Vrienden aan Tafel op via komaantafel@outlook.be. www.vriendenaantafel.be is een website van Vrienden aan Tafel. Vrienden aan Tafel is als volgt te bereiken:
+                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Vrienden aan Tafel verzamelde persoonsgegevens, neem dan contact met Vrienden aan Tafel op via komaantafel@outlook.be. www.komaantafel.be is een website van Vrienden aan Tafel. Vrienden aan Tafel is als volgt te bereiken:
 
                         <br/>
                         <br/>
