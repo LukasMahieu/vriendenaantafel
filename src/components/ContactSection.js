@@ -90,7 +90,7 @@ const ContactSection = () => {
 
                     <div>
                       <p className="font-vat_smalltext text-vat-smalltext">
-                        vriendenaantafel@outlook.be
+                        komaantafel@outlook.be
                       </p>
                     </div>
                   </div>

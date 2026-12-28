@@ -16,7 +16,7 @@ const Footer = () => (
           2800 Mechelen
           </li>
           <li className="">
-          vriendenaantafel@outlook.be
+          komaantafel@outlook.be
           </li>
         </ul>
       </div>

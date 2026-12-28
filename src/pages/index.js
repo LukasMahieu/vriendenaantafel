@@ -22,7 +22,7 @@ const businessStructuredData = {
   logo: 'https://www.komaantafel.be/images/og-image.jpg',
   description:
     'Lokaal en seizoensgebonden koken met veel groenten: kok aan huis, dineren en kookworkshops in het kookatelier, en catering op maat in Mechelen.',
-  email: 'vriendenaantafel@outlook.be',
+  email: 'komaantafel@outlook.be',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Leermarkt 24',

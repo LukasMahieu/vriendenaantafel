@@ -65,7 +65,7 @@ export default function Privacy({ location }) {
                     <p className="pt-10">
                         <h1 className="font-vat">GEGEVENS INZIEN, AANPASSEN OF VERWIJDEREN</h1>
 
-                        U heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te verwijderen. U kunt een verzoek tot inzage, correctie of verwijdering sturen naar vriendenaantafel@outlook.be. Vrienden aan Tafel zal zo snel mogelijk op uw verzoek reageren.      
+                        U heeft het recht om uw persoonsgegevens in te zien, te corrigeren of te verwijderen. U kunt een verzoek tot inzage, correctie of verwijdering sturen naar komaantafel@outlook.be. Vrienden aan Tafel zal zo snel mogelijk op uw verzoek reageren.      
 
                         <br/>
                     </p>
@@ -76,7 +76,7 @@ export default function Privacy({ location }) {
 
                         <br/>
 
-                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Vrienden aan Tafel verzamelde persoonsgegevens, neem dan contact met Vrienden aan Tafel op via vriendenaantafel@outlook.be. www.vriendenaantafel.be is een website van Vrienden aan Tafel. Vrienden aan Tafel is als volgt te bereiken:
+                        Als u de indruk heeft dat uw gegevens niet goed beveiligd zijn of er aanwijzingen zijn van misbruik, of indien u meer informatie wenst over de beveiliging van door Vrienden aan Tafel verzamelde persoonsgegevens, neem dan contact met Vrienden aan Tafel op via komaantafel@outlook.be. www.vriendenaantafel.be is een website van Vrienden aan Tafel. Vrienden aan Tafel is als volgt te bereiken:
 
                         <br/>
                         <br/>
@@ -89,7 +89,7 @@ export default function Privacy({ location }) {
                         Telefoon: 0477045366
                         <br/>
                         <br/>
-                        E-mailadres: vriendenaantafel@outlook.be
+                        E-mailadres: komaantafel@outlook.be
                         <br/>
                         <br/>
                     </p>
