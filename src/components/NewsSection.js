@@ -2,6 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
+// Number of items shown before "Meer evenementen"; 6 fills whole rows of both 2 and 3 columns
+const MOBILE_LIMIT = 4;
+const DESKTOP_LIMIT = 6;
+
 const NewsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentPage, setCurrentPage] = useState(0);
@@ -126,14 +130,14 @@ const NewsSection = () => {
             </h2>
           </div>
 
-          {/* Masonry/Pinterest Style Layout */}
+          {/* News items */}
           <div className={`transition-all duration-1000 delay-300 transform ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}>
 
             {/* Mobile: Staggered + Varied Layout */}
             <div className="md:hidden">
-              {(showAll ? newsItems : newsItems.slice(0, 4)).map((item, index) => {
+              {(showAll ? newsItems : newsItems.slice(0, MOBILE_LIMIT)).map((item, index) => {
                 const getMobileLayout = (index) => {
                   if (index % 3 === 1) return { size: 'compact', offset: 'ml-8', width: 'w-4/5' };
                   if (index % 3 === 2) return { size: 'medium', offset: 'mr-8', width: 'w-4/5' };
@@ -188,69 +192,53 @@ const NewsSection = () => {
               })}
             </div>
 
-            {/* Desktop: Masonry Layout */}
-            <div className="hidden md:block columns-2 lg:columns-3 gap-6 space-y-6">
-              {(showAll ? newsItems : newsItems.slice(0, 4)).map((item, index) => {
-                // Define different card sizes for visual interest
-                const getCardSize = (index) => {
-                  if (index % 4 === 1) return 'tall'; // Every 5th item (1, 5, 9...) is tall
-                  if (index % 3 === 0) return 'wide'; // Every 3rd item is wide
-                  return 'normal';
-                };
-
-                const cardSize = getCardSize(index);
-
-                return (
-                  <article
-                    key={item.id}
-                    className={`break-inside-avoid mb-6 bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 cursor-pointer`}
-                    onClick={() => openModal(item)}
-                  >
-                    {item.image && (
-                      <div className="overflow-hidden flex justify-center">
-                        <GatsbyImage
-                          image={item.image}
-                          alt={item.title}
-                          className="hover:scale-105 transition-transform duration-500"
-                          objectFit="contain"
-                        />
-                      </div>
-                    )}
-
-                    <div className="p-6">
-                      {/* Date */}
-                      <div className="text-sm font-vat_smalltext text-vat-green mb-3">
-                        {item.date}
-                      </div>
-
-                      {/* Title */}
-                      <h3 className={`font-vat text-vat-purple mb-4 leading-tight ${
-                        cardSize === 'tall' ? 'text-xl' : 'text-lg'
-                      }`}>
-                        {item.title}
-                      </h3>
-
-                      {/* Summary */}
-                      <p className={`font-vat_smalltext text-vat-smalltext leading-relaxed mb-4 ${
-                        cardSize === 'tall' ? 'text-base' : 'text-sm'
-                      }`}>
-                        {cardSize === 'tall' ? (item.summary.length > 150 ? item.summary.substring(0, 150) + '...' : item.summary) :
-                         (item.summary.length > 100 ? item.summary.substring(0, 100) + '...' : item.summary)}
-                      </p>
-
-                      {/* Read More */}
-                      <div className="text-vat-purple font-vat_smalltext text-sm hover:text-vat-green transition-colors duration-300">
-                        Lees meer →
-                      </div>
+            {/* Desktop: rows from left to right, newest first */}
+            <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6">
+              {(showAll ? newsItems : newsItems.slice(0, DESKTOP_LIMIT)).map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 cursor-pointer"
+                  onClick={() => openModal(item)}
+                >
+                  {item.image && (
+                    <div className="overflow-hidden flex justify-center">
+                      <GatsbyImage
+                        image={item.image}
+                        alt={item.title}
+                        className="hover:scale-105 transition-transform duration-500"
+                        objectFit="contain"
+                      />
                     </div>
-                  </article>
-                );
-              })}
+                  )}
+
+                  <div className="p-6 flex flex-col flex-grow">
+                    {/* Date */}
+                    <div className="text-sm font-vat_smalltext text-vat-green mb-3">
+                      {item.date}
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-vat text-vat-purple mb-4 leading-tight text-lg">
+                      {item.title}
+                    </h3>
+
+                    {/* Summary */}
+                    <p className="font-vat_smalltext text-vat-smalltext leading-relaxed mb-4 text-sm">
+                      {item.summary.length > 100 ? item.summary.substring(0, 100) + '...' : item.summary}
+                    </p>
+
+                    {/* Read More */}
+                    <div className="mt-auto text-vat-purple font-vat_smalltext text-sm hover:text-vat-green transition-colors duration-300">
+                      Lees meer →
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
 
             {/* Expand/Collapse Button */}
-            {newsItems.length > 4 && (
-              <div className="text-center mt-12">
+            {newsItems.length > MOBILE_LIMIT && (
+              <div className={`text-center mt-12 ${newsItems.length > DESKTOP_LIMIT ? '' : 'md:hidden'}`}>
                 <button
                   onClick={() => setShowAll(!showAll)}
                   className="bg-white hover:bg-gray-50 text-vat-mediumtext border-2 border-vat-mediumtext hover:border-vat-subtext px-8 py-3 rounded-lg font-vat transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"

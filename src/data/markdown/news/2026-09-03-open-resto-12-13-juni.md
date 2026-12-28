@@ -1,6 +1,6 @@
 ---
 title: Open Resto 12 & 13 juni
-date: 2026-09-03T17:05:00.000+02:00
+date: 2026-05-29T12:00:00.000+02:00
 summary: |
   Het weekend van 12 en 13 juni gaan de deuren van Aan Tafel weer open. 
 image: ../../images/open-resto-4-1-.jpg
