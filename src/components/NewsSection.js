@@ -50,6 +50,14 @@ const NewsSection = () => {
                     quality: 90
                   )
                 }
+                large: childImageSharp {
+                  gatsbyImageData(
+                    width: 900
+                    placeholder: BLURRED
+                    formats: [AUTO, WEBP, AVIF]
+                    quality: 90
+                  )
+                }
               }
             }
             excerpt(pruneLength: 150)
@@ -66,6 +74,7 @@ const NewsSection = () => {
     date: node.frontmatter.date,
     summary: node.frontmatter.summary || node.excerpt,
     image: node.frontmatter.image ? getImage(node.frontmatter.image) : null,
+    largeImage: node.frontmatter.image?.large?.gatsbyImageData || null,
     content: node.html
   }));
 
@@ -273,11 +282,23 @@ const NewsSection = () => {
 
       {/* Article Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white max-w-4xl max-h-[90vh] overflow-y-auto relative">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+          {/* Backdrop: clicking next to the popup closes it */}
+          <div className="absolute inset-0 bg-black bg-opacity-50" onClick={closeModal} aria-hidden="true"></div>
+
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="article-title"
+            className={`relative bg-white rounded-xl shadow-lg w-full max-h-[90vh] overflow-hidden flex ${
+              selectedArticle.largeImage ? 'max-w-5xl' : 'max-w-2xl'
+            }`}
+          >
             {/* Close Button */}
             <button
+              type="button"
               onClick={closeModal}
+              aria-label="Sluiten"
               className="absolute top-4 right-4 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors duration-300 z-10"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -285,44 +306,39 @@ const NewsSection = () => {
               </svg>
             </button>
 
-            {/* Article Image */}
-            {selectedArticle.image && (
-              <div className="overflow-hidden rounded-t-2xl">
-                <GatsbyImage
-                  image={selectedArticle.image}
-                  alt={selectedArticle.title}
-                  className=""
-                  objectFit="contain"
+            {/* Mobile: image above the text. Desktop: image stays in view next to the text. */}
+            <div className={`w-full overflow-y-auto ${selectedArticle.largeImage ? 'md:grid md:grid-cols-2' : ''}`}>
+              {selectedArticle.largeImage && (
+                <div className="md:sticky md:top-0 md:self-start">
+                  <GatsbyImage
+                    image={selectedArticle.largeImage}
+                    alt={selectedArticle.title}
+                    className="block w-full md:max-h-[90vh]"
+                    objectFit="contain"
+                  />
+                </div>
+              )}
+
+              <div className="p-6 md:p-10 md:pt-16">
+                <h1 id="article-title" className="text-3xl lg:text-4xl font-vat text-vat-purple mb-3">
+                  {selectedArticle.title}
+                </h1>
+                <p className="text-sm font-vat_smalltext text-vat-green mb-8">
+                  Geplaatst op {selectedArticle.date}
+                </p>
+
+                {/* Article Body */}
+                <div
+                  className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed break-words
+                    [&_p]:mb-4
+                    [&_:is(h1,h2,h3)]:font-vat [&_:is(h1,h2,h3)]:text-2xl [&_:is(h1,h2,h3)]:text-vat-red [&_:is(h1,h2,h3)]:mt-10 [&_:is(h1,h2,h3)]:mb-3
+                    [&>:first-child]:mt-0
+                    [&_a]:text-vat-linktext [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4
+                    [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
+                    [&_li]:mb-1 [&_li::marker]:text-vat-green"
+                  dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
                 />
               </div>
-            )}
-
-            {/* Article Content */}
-            <div className="p-6 lg:p-8">
-              {/* Date */}
-              <div className="text-sm font-vat_smalltext text-vat-green mb-4">
-                {selectedArticle.date}
-              </div>
-
-              {/* Title */}
-              <h1 className="text-3xl lg:text-4xl font-vat text-vat-purple mb-6">
-                {selectedArticle.title}
-              </h1>
-
-
-              {/* Article Body */}
-              <div
-                className="font-vat_smalltext text-vat-smalltext leading-relaxed prose prose-lg max-w-none
-                  prose-headings:font-vat prose-headings:text-vat-purple
-                  prose-p:text-vat-smalltext prose-p:mb-4
-                  prose-a:text-vat-linktext prose-a:underline hover:prose-a:text-vat-subtext prose-a:transition-colors
-                  prose-strong:text-vat-green prose-strong:font-semibold
-                  prose-ul:list-disc prose-ul:ml-6 prose-ul:mb-4
-                  prose-ol:list-decimal prose-ol:ml-6 prose-ol:mb-4
-                  prose-li:text-vat-smalltext prose-li:mb-2
-                  prose-img:rounded-lg prose-img:shadow-md"
-                dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
-              />
             </div>
           </div>
         </div>
