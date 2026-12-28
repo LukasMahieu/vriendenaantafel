@@ -151,7 +151,7 @@ export default function AanTafelInNeon({ location }) {
                   <div className="w-20 h-20 mr-4">
                     <GatsbyImage
                       image={vegetableIcon}
-                      alt="Tomaat - Aan Tafel in neon"
+                      alt="Pompoen - Aan Tafel in neon"
                       className=""
                     />
                   </div>

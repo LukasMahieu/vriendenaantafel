@@ -144,7 +144,7 @@ export default function WorkshopsInNeon({ location }) {
                   <div className="w-20 h-20 mr-4">
                     <GatsbyImage
                       image={vegetableIcon}
-                      alt="Chilipeper - Workshop in neon"
+                      alt="Maïs - Workshop in neon"
                       className=""
                     />
                   </div>

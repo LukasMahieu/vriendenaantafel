@@ -135,7 +135,7 @@ export default function VriendenAanTafel({ location }) {
                   <div className="w-20 h-20 mr-4">
                     <GatsbyImage
                       image={vegetableIcon}
-                      alt="Maïs - Vrienden aan Tafel"
+                      alt="Aubergine - Vrienden aan Tafel"
                       className=""
                     />
                   </div>

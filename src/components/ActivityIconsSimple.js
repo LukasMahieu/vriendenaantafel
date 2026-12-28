@@ -56,7 +56,7 @@ const ActivityIconsSimple = () => {
                     {activity.id === 'vrienden-aan-tafel' && (
                       <StaticImage
                         src="../data/images/act1.png"
-                        alt="Maïs - Vrienden aan Tafel"
+                        alt="Aubergine - Vrienden aan Tafel"
                         width={400}
                         objectFit="contain"
                         className="transform transition-all duration-300 group-hover:scale-110"
@@ -66,7 +66,7 @@ const ActivityIconsSimple = () => {
                     {activity.id === 'aan-tafel-in-neon' && (
                       <StaticImage
                         src="../data/images/act2.png"
-                        alt="Tomaat - Aan Tafel in neon"
+                        alt="Pompoen - Aan Tafel in neon"
                         width={400}
                         objectFit="contain"
                         className="transform transition-all duration-300 group-hover:scale-110"
@@ -76,7 +76,7 @@ const ActivityIconsSimple = () => {
                     {activity.id === 'koken-aan-tafel' && (
                       <StaticImage
                         src="../data/images/act3.png"
-                        alt="Chilipeper - Koken Aan Tafel"
+                        alt="Maïs - Workshop in neon"
                         width={400}
                         objectFit="contain"
                         className="transform transition-all duration-300 group-hover:scale-110"
@@ -86,7 +86,7 @@ const ActivityIconsSimple = () => {
                     {activity.id === 'met-veel-aan-tafel' && (
                       <StaticImage
                         src="../data/images/act4.png"
-                        alt="Perzik - Met veel Aan Tafel"
+                        alt="Paprika - Catering op maat"
                         width={400}
                         objectFit="contain"
                         className="transform transition-all duration-300 group-hover:scale-110"

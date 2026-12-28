@@ -101,7 +101,7 @@ export default function CateringOpMaat({ location }) {
                   <div className="w-20 h-20 mr-4">
                     <GatsbyImage
                       image={vegetableIcon}
-                      alt="Perzik - Catering op maat"
+                      alt="Paprika - Catering op maat"
                       className=""
                     />
                   </div>
