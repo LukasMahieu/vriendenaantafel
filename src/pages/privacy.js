@@ -36,6 +36,10 @@ export default function Privacy({ location }) {
                         Daarnaast kan Aan Tafel uw persoonsgegevens gebruiken in het kader van het uitvoeren van een met u gesloten overeenkomst. 
 
                         <br/>
+
+                        Als u zich inschrijft op de nieuwsbrief, gebruikt Aan Tafel uw naam en e-mailadres om u die te sturen. Dat gebeurt via Mailchimp, dat uw gegevens daarvoor verwerkt. U kunt zich op elk moment uitschrijven via de link onderaan elke nieuwsbrief.
+
+                        <br/>
                     </p>
                     <p className="pt-10">
                         <h1 className="font-vat">HOE LANG AAN TAFEL GEGEVENS BEWAART</h1>

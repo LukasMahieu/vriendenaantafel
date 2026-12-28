@@ -1,13 +1,12 @@
-import React, { useState, useEffect } from 'react';
-
-// Mailchimp sign-up page; MERGE0 is its email field and can be prefilled via the URL
-const NEWSLETTER_URL =
-  'https://komaantafel.us2.list-manage.com/subscribe?u=a50268e9d6f55dcad8b0d5de3&id=72cd968600';
+import React, { useState, useEffect, useCallback } from 'react';
+import NewsletterPopup, { NEWSLETTER_URL } from './NewsletterPopup';
 
 const ContactSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [formStatus, setFormStatus] = useState('');
-  const [newsletterEmail, setNewsletterEmail] = useState('');
+  // null = closed, otherwise the props for the popup
+  const [newsletterPopup, setNewsletterPopup] = useState(null);
+  const closeNewsletterPopup = useCallback(() => setNewsletterPopup(null), []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,7 +29,6 @@ const ContactSection = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
-    setNewsletterEmail('');
 
     try {
       const formData = new FormData(e.target);
@@ -42,7 +40,11 @@ const ContactSection = () => {
       if (response.ok) {
         setFormStatus('success');
         if (formData.get('nieuwsbrief')) {
-          setNewsletterEmail(formData.get('email'));
+          setNewsletterPopup({
+            email: formData.get('email'),
+            name: formData.get('name'),
+            message: 'Dank je wel, je bericht is verzonden! Bevestig hieronder nog even je inschrijving op de nieuwsbrief.',
+          });
         }
         e.target.reset();
       } else {
@@ -115,6 +117,10 @@ const ContactSection = () => {
                   </p>
                   <a
                     href={NEWSLETTER_URL}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setNewsletterPopup({ message: 'Vul je gegevens in en je bent als eerste op de hoogte.' });
+                    }}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block bg-vat-purple text-white py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
@@ -244,28 +250,14 @@ const ContactSection = () => {
                   >
                     {formStatus === 'sending' ? 'Bezig met verzenden...' : 'Verstuur bericht'}
                   </button>
-
-                  {newsletterEmail && (
-                    <div className="p-4 border border-vat-purple rounded-lg text-center">
-                      <p className="font-vat_smalltext text-vat-smalltext mb-4">
-                        Je bericht is verzonden. Nog één stap voor de nieuwsbrief:
-                      </p>
-                      <a
-                        href={`${NEWSLETTER_URL}&MERGE0=${encodeURIComponent(newsletterEmail)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-vat-purple text-white py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
-                      >
-                        Bevestig je inschrijving
-                      </a>
-                    </div>
-                  )}
                 </form>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {newsletterPopup && <NewsletterPopup {...newsletterPopup} onClose={closeNewsletterPopup} />}
     </section>
   );
 };
