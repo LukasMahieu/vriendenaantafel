@@ -123,7 +123,7 @@ const ContactSection = () => {
                     }}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-vat-yellow text-vat-purple py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    className="inline-block bg-white hover:bg-gray-50 text-vat-purple border-2 border-vat-purple hover:border-vat-subtext py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105"
                   >
                     Schrijf je in
                   </a>
@@ -246,7 +246,7 @@ const ContactSection = () => {
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full bg-vat-yellow text-vat-purple py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="w-full bg-white hover:bg-gray-50 text-vat-purple border-2 border-vat-purple hover:border-vat-subtext py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
                     {formStatus === 'sending' ? 'Bezig met verzenden...' : 'Verstuur bericht'}
                   </button>

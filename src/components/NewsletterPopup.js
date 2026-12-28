@@ -101,7 +101,7 @@ const NewsletterPopup = ({ email = '', name = '', message, onClose }) => {
           </div>
           <button
             type="submit"
-            className="w-full bg-vat-yellow text-vat-purple py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300 shadow-lg hover:opacity-90"
+            className="w-full bg-white hover:bg-gray-50 text-vat-purple border-2 border-vat-purple hover:border-vat-subtext py-3 px-6 rounded-lg font-vat text-lg transition-all duration-300"
           >
             Schrijf me in
           </button>
