@@ -5,7 +5,17 @@ image: ../../images/act1.png
 intro: Een diner bij kaarslicht, samen gezellig aan de keukentafel of een
   eetfestijn in de tuin? Jij zorgt voor de fijne sfeer en voor de mensen rond de
   tafel. Ik kom koken en verras jullie met een menu geïnspireerd op het moment.
-fotos: []
+fotos:
+  - ../../images/img-20250130-wa0022.jpg
+  - ../../images/20251004_211806.jpg
+  - ../../images/img-20250419-wa0008.jpg
+  - ../../images/20250817_194212.jpg
+  - ../../images/img-20230618-wa0027.jpg
+  - ../../images/20260530_203408.jpg
+  - ../../images/img-20240211-wa0013.jpg
+  - ../../images/20241117_134650.jpg
+  - ../../images/img-20230126-wa0006.jpg
+  - ../../images/20260919_192038.jpg
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.20-3-.jpeg
@@ -19,8 +29,8 @@ wat_verwachten:
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.31-1-.jpeg
   items:
     - 3-gangen verrassingsmenu op basis van de seizoenen
-    - De afwas van al het keukengerei en de keuken spic en span op het einde van de
-      avond
+    - De afwas van al het keukengerei en de keuken spic en span op het einde van
+      de avond
     - Keuze om de avond te vervolledigen met lekkere dranken of huur glazen en
       servies
 prijzen:
@@ -34,8 +44,8 @@ prijzen:
         - Opkuis van de keuken
     - title: Dranken*
       items:
-        - Boeiend drankenassortiment van (non-)alcoholische dranken aan schappelijke
-          prijzen
+        - Boeiend drankenassortiment van (non-)alcoholische dranken aan
+          schappelijke prijzen
         - Kies op voorhand de flessen die je wenst uit de bestellijst
     - title: Huur materiaal*
       price: 5 euro pp
