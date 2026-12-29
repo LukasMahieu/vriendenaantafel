@@ -27,7 +27,7 @@ const AboutSection = () => {
   // Query for about section from CMS
   const data = useStaticQuery(graphql`
     query {
-      markdownRemark(frontmatter: {title: {eq: "Concept"}}) {
+      markdownRemark(fileAbsolutePath: {regex: "/about/about.md$/"}) {
         frontmatter {
           title
           intro_content

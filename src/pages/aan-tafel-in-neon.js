@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
+import PhotoCarousel from '../components/PhotoCarousel';
 
 export default function AanTafelInNeon({ location }) {
   // Query for structured CMS content
@@ -17,6 +18,16 @@ export default function AanTafelInNeon({ location }) {
           image {
             childImageSharp {
               gatsbyImageData(
+                placeholder: BLURRED
+                formats: [AUTO, WEBP, AVIF]
+                quality: 90
+              )
+            }
+          }
+          fotos {
+            childImageSharp {
+              gatsbyImageData(
+                height: 400
                 placeholder: BLURRED
                 formats: [AUTO, WEBP, AVIF]
                 quality: 90
@@ -39,9 +50,7 @@ export default function AanTafelInNeon({ location }) {
           }
           wat_verwachten {
             title
-            item1
-            item2
-            item3
+            items
             image {
               childImageSharp {
                 gatsbyImageData(
@@ -234,18 +243,12 @@ export default function AanTafelInNeon({ location }) {
                   {frontmatter.wat_verwachten.title}
                 </h2>
                 <div className="space-y-4 font-vat_smalltext text-vat-smalltext text-lg leading-relaxed">
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item1}</StyledMarkdown></span>
-                  </div>
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item2}</StyledMarkdown></span>
-                  </div>
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item3}</StyledMarkdown></span>
-                  </div>
+                  {(frontmatter.wat_verwachten.items || []).filter(Boolean).map((item, index) => (
+                    <div key={index} className="flex items-start">
+                      <span className="text-vat-green mr-3 mt-1">•</span>
+                      <span><StyledMarkdown>{item}</StyledMarkdown></span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -264,6 +267,9 @@ export default function AanTafelInNeon({ location }) {
               </div>
             </div>
           )}
+
+          {/* Fotocarrousel */}
+          <PhotoCarousel photos={frontmatter?.fotos} title={frontmatter?.title || "Aan Tafel in neon"} />
 
           {/* Prijzen Section */}
           {frontmatter?.prijzen && (

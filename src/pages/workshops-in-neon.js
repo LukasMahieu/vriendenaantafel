@@ -4,6 +4,8 @@ import SEO from '../components/SEO';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
+import PhotoCarousel from '../components/PhotoCarousel';
+import PriceBlocks from '../components/PriceBlocks';
 
 export default function WorkshopsInNeon({ location }) {
   // Query for structured CMS content
@@ -17,6 +19,16 @@ export default function WorkshopsInNeon({ location }) {
           image {
             childImageSharp {
               gatsbyImageData(
+                placeholder: BLURRED
+                formats: [AUTO, WEBP, AVIF]
+                quality: 90
+              )
+            }
+          }
+          fotos {
+            childImageSharp {
+              gatsbyImageData(
+                height: 400
                 placeholder: BLURRED
                 formats: [AUTO, WEBP, AVIF]
                 quality: 90
@@ -58,6 +70,17 @@ export default function WorkshopsInNeon({ location }) {
           hoe_ziet_uit {
             title
             description
+          }
+          prijzen {
+            title
+            note
+            blokken {
+              title
+              hours
+              price
+              list_title
+              items
+            }
           }
           voorwaarden {
             title
@@ -233,100 +256,11 @@ export default function WorkshopsInNeon({ location }) {
             </div>
           )}
 
-          {/* Prijzen Section - Two blocks side by side */}
-          <div>
-            <h2 className="text-3xl md:text-4xl font-vat text-vat-red mb-12 text-center">
-              Prijzen
-            </h2>
+          {/* Fotocarrousel */}
+          <PhotoCarousel photos={frontmatter?.fotos} title={frontmatter?.title || "Workshop in neon"} />
 
-            <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-              {/* Dag option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Dag
-                  </h3>
-                  <p className="text-lg font-vat_smalltext text-vat-smalltext">
-                    13u-17u
-                  </p>
-                  <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    80 euro pp
-                  </p>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <p className="font-vat text-vat-mediumtext mb-4 text-center text-lg">
-                    Inbegrepen:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">veldbezoek</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">3 potjes ingemaakte groenten/fruit</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">hapjes om alles te proeven</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">receptenboekje</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">water/thee/koffie</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">aperitief</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Avond option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Avond
-                  </h3>
-                  <p className="text-lg font-vat_smalltext text-vat-smalltext">
-                    17u - 21u
-                  </p>
-                  <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    75 euro pp
-                  </p>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <p className="font-vat text-vat-mediumtext mb-4 text-center text-lg">
-                    Inbegrepen:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">workshop</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">diner</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">water/thee/koffie</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">aperitief</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Prijzen Section */}
+          <PriceBlocks prices={frontmatter?.prijzen} />
 
           {/* Voorwaarden Section */}
           {frontmatter?.voorwaarden && (

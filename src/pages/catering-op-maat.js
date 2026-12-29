@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
+import PhotoCarousel from '../components/PhotoCarousel';
 
 export default function CateringOpMaat({ location }) {
   // Query for structured CMS content
@@ -17,6 +18,16 @@ export default function CateringOpMaat({ location }) {
           image {
             childImageSharp {
               gatsbyImageData(
+                placeholder: BLURRED
+                formats: [AUTO, WEBP, AVIF]
+                quality: 90
+              )
+            }
+          }
+          fotos {
+            childImageSharp {
+              gatsbyImageData(
+                height: 400
                 placeholder: BLURRED
                 formats: [AUTO, WEBP, AVIF]
                 quality: 90
@@ -197,21 +208,14 @@ export default function CateringOpMaat({ location }) {
                   {frontmatter.voorwaarden.title}
                 </h2>
                 <div className="font-vat_smalltext text-vat-smalltext text-lg leading-relaxed">
-                  {frontmatter.voorwaarden.description.split('\n').map((line, index) => {
-                    if (line.trim().startsWith('* ')) {
-                      return (
-                        <div key={index} className="flex items-start mb-2">
-                          <span className="text-vat-green mr-3 mt-1">•</span>
-                          <span>{line.replace(/^\* /, '')}</span>
-                        </div>
-                      );
-                    }
-                    return line.trim() ? <p key={index} className="mb-2">{line}</p> : <br key={index} />;
-                  })}
+                  <StyledMarkdown>{frontmatter.voorwaarden.description}</StyledMarkdown>
                 </div>
               </div>
             </div>
           )}
+
+          {/* Fotocarrousel */}
+          <PhotoCarousel photos={frontmatter?.fotos} title={frontmatter?.title || "Catering op maat"} />
 
           {/* Offerte aanvragen Section - Centered Text with Button */}
           {frontmatter?.offerte_aanvragen && (

@@ -6,6 +6,7 @@ image: ../../images/act4.png
 intro: D﻿e catering van Aan Tafel is vooral gericht op kleinere groepen binnen
   Mechelen. Ik hecht belang aan duurzaamheid en lever zo veel mogelijk met de
   fiets.
+fotos: []
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.18.jpeg

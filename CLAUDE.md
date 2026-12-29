@@ -26,6 +26,7 @@ There are no tests. To verify a change, run `npm run build`. A clean build print
 
 ```
 gatsby-config.js        siteMetadata (title, siteUrl, OG image) + plugins
+gatsby-node.js          explicit GraphQL types for all CMS frontmatter (keeps the build working when fields are emptied)
 static/admin/           Decap CMS: config.yml (collections schema) + index.html (pinned decap-cms from unpkg + SRI)
 static/favicon.png, static/robots.txt, static/images/og-image.jpg (1200×630 link-preview image)
 src/pages/              one file per route (file-based routing)
@@ -38,7 +39,9 @@ src/components/
   layout/Header.js, layout/Footer.js (footer contact details are hardcoded)
   SEO.js                Helmet meta/OG tags + JSON-LD. Every page must pass `pathname={location.pathname}` (sets the canonical/og:url); `noindex` for pages that shouldn't be indexed
   StyledMarkdown.js     react-markdown with site styling; use it for CMS markdown fields
-  NewsSection.js        lists src/data/markdown/news/*.md, newest first; modal shows remark HTML (dangerouslySetInnerHTML)
+  PhotoCarousel.js      row of photos on the activity pages (`fotos` list in the CMS); renders nothing without photos
+  PriceBlocks.js        price cards on Vrienden aan Tafel and Workshops (`prijzen.blokken` in the CMS)
+  NewsSection.js        "Evenementen" on the site (anchor #evenementen; the old #nieuws still works); lists src/data/markdown/news/*.md, newest first; modal shows remark HTML (dangerouslySetInnerHTML)
   ContactSection.js     contact form, POSTs to formbold.com
   AboutSection.js, HeroBanner.js, ActivityIconsSimple.js
   Info.js, LabelText.js, Button.js, src/svg/*   unused leftovers from the starter
@@ -54,7 +57,7 @@ dist/output.css         legacy, not referenced anywhere
 - `gatsby-source-filesystem` loads everything under `src/data/`. `gatsby-transformer-remark` turns `.md` into `MarkdownRemark` nodes, and `gatsby-transformer-sharp` turns frontmatter image paths into `childImageSharp`.
 - Components query with `useStaticQuery`, usually selecting one file by `fileAbsolutePath` regex (e.g. `/aan-tafel-in-neon/aan-tafel-in-neon.md$/`). The hero banner selects by `frontmatter.slug == "banner"`.
 - Most frontmatter fields hold **markdown strings** (intro, description, item1…), rendered with `<StyledMarkdown>`. Only the news body uses remark's `html`.
-- **Adding or renaming a frontmatter field means changing both** `static/admin/config.yml` (so the CMS can edit it) and the page's GraphQL query. GraphQL infers the schema from the content, so querying a field that no markdown file has yet breaks the build.
+- **Adding or renaming a frontmatter field means changing three places**: `static/admin/config.yml` (so the CMS can edit it), the types in `gatsby-node.js`, and the page's GraphQL query. Without the type, the build breaks as soon as no markdown file has a value for the field. All fields can be empty or `null`, so guard for that in the component.
 - Booking calendars on the activity pages come from YouCanBook.me (`embed.ycb.me`, injected in a `useEffect`). Some booking links in news items point to Google Forms.
 
 ## Dependencies & security

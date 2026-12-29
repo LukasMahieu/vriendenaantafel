@@ -5,6 +5,7 @@ image: ../../images/act1.png
 intro: Een diner bij kaarslicht, samen gezellig aan de keukentafel of een
   eetfestijn in de tuin? Jij zorgt voor de fijne sfeer en voor de mensen rond de
   tafel. Ik kom koken en verras jullie met een menu geïnspireerd op het moment.
+fotos: []
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.20-3-.jpeg
@@ -16,11 +17,34 @@ mijn_keuken:
 wat_verwachten:
   title: Wat mag je verwachten?
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.31-1-.jpeg
-  item1: 3-gangen verrassingsmenu op basis van de seizoenen
-  item2: De afwas van al het keukengerei en de keuken spic en span op het einde
-    van de avond
-  item3: Keuze om de avond te vervolledigen met lekkere dranken of huur glazen en
-    servies
+  items:
+    - 3-gangen verrassingsmenu op basis van de seizoenen
+    - De afwas van al het keukengerei en de keuken spic en span op het einde van de
+      avond
+    - Keuze om de avond te vervolledigen met lekkere dranken of huur glazen en
+      servies
+prijzen:
+  title: Prijzen
+  blokken:
+    - title: 3-gangenmenu
+      price: 60 euro pp
+      list_title: "Inbegrepen:"
+      items:
+        - 3-gangen verrassingsmenu
+        - Opkuis van de keuken
+    - title: Dranken*
+      items:
+        - Boeiend drankenassortiment van (non-)alcoholische dranken aan schappelijke
+          prijzen
+        - Kies op voorhand de flessen die je wenst uit de bestellijst
+    - title: Huur materiaal*
+      price: 5 euro pp
+      list_title: "Inbegrepen:"
+      items:
+        - Servies
+        - Glazen
+        - Bestek
+  note: "*optioneel"
 praktisch:
   title: Praktisch
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.32.jpeg

@@ -7,6 +7,7 @@ intro: H﻿et kookatelier van Aan Tafel maakt deel uit van het creatief atelier
   gevuld zijn met werken van een van de artiesten van
   [neon](https://www.deneon.be/) of gastartiesten. Zo krijgt de eetervaring een
   extra dimensie.
+fotos: []
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.18-1-.jpeg
@@ -18,10 +19,11 @@ mijn_keuken:
 wat_verwachten:
   title: Wat mag je verwachten?
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.32-1-.jpeg
-  item1: 3-gangenmenu geïnspireerd door de producten van het moment
-  item2: Een boeiend drankenassortiment van geuze tot natuurwijn, van kombucha tot
-    huisgemaakte drankjes
-  item3: Een lange tafel om samen te genieten van de avond
+  items:
+    - 3-gangenmenu geïnspireerd door de producten van het moment
+    - Een boeiend drankenassortiment van geuze tot natuurwijn, van kombucha tot
+      huisgemaakte drankjes
+    - Een lange tafel om samen te genieten van de avond
 prijzen:
   title: Prijzen
   image: ../../images/whatsapp-image-2025-10-05-at-18.26.31-5-.jpeg

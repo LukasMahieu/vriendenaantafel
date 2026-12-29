@@ -7,6 +7,7 @@ intro: Leer je graag al doende? Wil je graag tips en tricks krijgen om zonder
   moeite smaakbommen op tafel te zetten met wat je voorhanden hebt? Eet je ook
   graag en hou je van gezellige ongedwongenheid? Dan is een workshop bij Aan
   Tafel ongetwijfeld iets voor jou!
+fotos: []
 gallery_images:
   image_left: ../../images/bart-lenaerts-aan-tafel-34.jpg
   image_center: ../../images/bart-lenaerts-aan-tafel-25.jpg
@@ -30,6 +31,29 @@ hoe_ziet_uit:
 
 
     *De workshop met bezoek aan het veld loopt enkel in de warmere maanden, april t.e.m. oktober. Ben je buiten deze periode op zoek naar een uitgebreidere workshop met een natuur element? Laat het me weten en we bekijken het samen!*
+prijzen:
+  title: Prijzen
+  blokken:
+    - title: Dag
+      hours: 13u-17u
+      price: 80 euro pp
+      list_title: "Inbegrepen:"
+      items:
+        - veldbezoek
+        - 3 potjes ingemaakte groenten/fruit
+        - hapjes om alles te proeven
+        - receptenboekje
+        - water/thee/koffie
+        - aperitief
+    - title: Avond
+      hours: 17u - 21u
+      price: 75 euro pp
+      list_title: "Inbegrepen:"
+      items:
+        - workshop
+        - diner
+        - water/thee/koffie
+        - aperitief
 voorwaarden:
   title: Praktisch
   image: ../../images/bart-lenaerts-aan-tafel-08.jpg

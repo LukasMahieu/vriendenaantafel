@@ -4,6 +4,8 @@ import SEO from '../components/SEO';
 import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
+import PhotoCarousel from '../components/PhotoCarousel';
+import PriceBlocks from '../components/PriceBlocks';
 
 export default function VriendenAanTafel({ location }) {
   // Query for structured CMS content
@@ -17,6 +19,16 @@ export default function VriendenAanTafel({ location }) {
           image {
             childImageSharp {
               gatsbyImageData(
+                placeholder: BLURRED
+                formats: [AUTO, WEBP, AVIF]
+                quality: 90
+              )
+            }
+          }
+          fotos {
+            childImageSharp {
+              gatsbyImageData(
+                height: 400
                 placeholder: BLURRED
                 formats: [AUTO, WEBP, AVIF]
                 quality: 90
@@ -39,9 +51,7 @@ export default function VriendenAanTafel({ location }) {
           }
           wat_verwachten {
             title
-            item1
-            item2
-            item3
+            items
             image {
               childImageSharp {
                 gatsbyImageData(
@@ -51,6 +61,17 @@ export default function VriendenAanTafel({ location }) {
                   quality: 90
                 )
               }
+            }
+          }
+          prijzen {
+            title
+            note
+            blokken {
+              title
+              hours
+              price
+              list_title
+              items
             }
           }
           praktisch {
@@ -217,18 +238,12 @@ export default function VriendenAanTafel({ location }) {
                   {frontmatter.wat_verwachten.title}
                 </h2>
                 <div className="space-y-4 font-vat_smalltext text-vat-smalltext text-lg leading-relaxed">
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item1}</StyledMarkdown></span>
-                  </div>
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item2}</StyledMarkdown></span>
-                  </div>
-                  <div className="flex items-start">
-                    <span className="text-vat-green mr-3 mt-1">•</span>
-                    <span><StyledMarkdown>{frontmatter.wat_verwachten.item3}</StyledMarkdown></span>
-                  </div>
+                  {(frontmatter.wat_verwachten.items || []).filter(Boolean).map((item, index) => (
+                    <div key={index} className="flex items-start">
+                      <span className="text-vat-green mr-3 mt-1">•</span>
+                      <span><StyledMarkdown>{item}</StyledMarkdown></span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -248,101 +263,11 @@ export default function VriendenAanTafel({ location }) {
             </div>
           )}
 
-          {/* Prijzen Section - Three blocks side by side */}
-          <div>
-            <h2 className="text-3xl md:text-4xl font-vat text-vat-red mb-12 text-center">
-              Prijzen
-            </h2>
+          {/* Fotocarrousel */}
+          <PhotoCarousel photos={frontmatter?.fotos} title={frontmatter?.title || "Vrienden aan Tafel"} />
 
-            <div className="grid md:grid-cols-3 gap-12">
-              {/* 3-gangenmenu option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    3-gangenmenu
-                  </h3>
-                  <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    60 euro pp
-                  </p>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <p className="font-vat text-vat-mediumtext mb-4 text-center text-lg">
-                    Inbegrepen:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">3-gangen verrassingsmenu</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Opkuis van de keuken</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Dranken option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Dranken*
-                  </h3>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <div className="space-y-3">
-                    <div className="flex items-start">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Boeiend drankenassortiment van (non-)alcoholische dranken aan schappelijke prijzen</span>
-                    </div>
-                    <div className="flex items-start">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Kies op voorhand de flessen die je wenst uit de bestellijst</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Huur materiaal option */}
-              <div className="bg-white p-8 rounded-xl shadow-soft border border-gray-100 h-fit">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-vat text-vat-green mb-3">
-                    Huur materiaal*
-                  </h3>
-                  <p className="text-2xl font-vat text-vat-bigtext mt-2">
-                    5 euro pp
-                  </p>
-                </div>
-
-                <div className="border-t border-gray-200 pt-6">
-                  <p className="font-vat text-vat-mediumtext mb-4 text-center text-lg">
-                    Inbegrepen:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Servies</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Glazen</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-vat-green mr-4 text-lg">•</span>
-                      <span className="font-vat_smalltext text-vat-smalltext text-base">Bestek</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Optional note */}
-            <p className="text-lg font-vat_smalltext text-vat-green mt-4">
-              *optioneel
-            </p>
-          </div>
+          {/* Prijzen Section */}
+          <PriceBlocks prices={frontmatter?.prijzen} />
 
           {/* Praktisch Section */}
           {frontmatter?.praktisch && (

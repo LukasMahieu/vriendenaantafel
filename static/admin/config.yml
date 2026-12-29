@@ -7,79 +7,54 @@ backend:
 # Automatically use local proxy when running 'npx decap-server' for development
 local_backend: true
 
+# Dutch interface (buttons, menus)
+locale: nl
+
 media_folder: src/data/images
 public_folder: ../../images
 
+# Every field below must also be listed in gatsby-node.js and queried by the page that shows it.
+# The fixed pages have `delete: false`: the site expects those files to exist.
 collections:
-  # Hero Banner Content
-  - name: 'banner'
-    label: 'Hero Banner'
-    folder: 'src/data/markdown/banner'
-    create: false
-    slug: '{{slug}}'
-    editor:
-      preview: true
-    fields:
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Logo Image', name: 'logo_image', widget: 'image' }
-      - { label: 'Publish Date', name: 'date', widget: 'datetime' }
-
-  # About Section
-  - name: 'about'
-    label: 'Over Ons'
-    folder: 'src/data/markdown/about'
-    create: false
-    slug: '{{slug}}'
-    editor:
-      preview: true
-    fields:
-      - { label: 'Title', name: 'title', widget: 'string', default: 'Over' }
-
-      # Intro Section (flat fields)
-      - { label: 'Introductie Afbeelding', name: 'intro_image', widget: 'image', required: false }
-      - { label: 'Introductie Tekst', name: 'intro_content', widget: 'markdown', hint: 'Introductie tekst' }
-
-      # Visie Section (flat fields)
-      - { label: 'Visie Titel', name: 'visie_title', widget: 'string', default: 'Visie' }
-      - { label: 'Visie Afbeelding', name: 'visie_image', widget: 'image', required: false }
-      - { label: 'Visie Tekst', name: 'visie_content', widget: 'markdown' }
-
-      # Keuken Section (flat fields)
-      - { label: 'Keuken Titel', name: 'keuken_title', widget: 'string', default: 'Keuken' }
-      - { label: 'Keuken Afbeelding', name: 'keuken_image', widget: 'image', required: false }
-      - { label: 'Keuken Tekst', name: 'keuken_content', widget: 'markdown' }
-
-  # News Section
+  # News items, shown on the site as "Evenementen"
   - name: 'news'
-    label: 'Nieuws'
+    label: 'Evenementen'
+    label_singular: 'Evenement'
+    description: 'De blokjes onder Evenementen op de startpagina. Het bericht met de nieuwste datum staat vooraan.'
     folder: 'src/data/markdown/news'
     create: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
-    editor:
-      preview: true
     fields:
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Publish Date', name: 'date', widget: 'datetime' }
-      - { label: 'Summary', name: 'summary', widget: 'text', hint: 'Korte samenvatting voor de nieuwsoverzicht' }
-      - { label: 'Image', name: 'image', widget: 'image', required: false }
-      - { label: 'Body', name: 'body', widget: 'markdown' }
+      - { label: 'Titel', name: 'title', widget: 'string' }
+      - { label: 'Geplaatst op', name: 'date', widget: 'datetime', hint: 'De datum waarop je dit bericht plaatst, niet de datum van het evenement.' }
+      - { label: 'Samenvatting', name: 'summary', widget: 'text', hint: 'Korte tekst op het blokje. Na ongeveer 100 tekens wordt de tekst afgekort.' }
+      - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
+      - { label: 'Tekst', name: 'body', widget: 'markdown', hint: 'De volledige tekst in de pop-up.' }
 
-  # Vrienden aan Tafel - Special structured content
+  # Vrienden aan Tafel
   - name: 'vrienden-aan-tafel-content'
-    label: 'Vrienden aan Tafel Content'
+    label: 'Pagina: Vrienden aan Tafel'
     folder: 'src/data/markdown/vrienden-aan-tafel'
     create: false
+    delete: false
     slug: '{{slug}}'
-    editor:
-      preview: true
     fields:
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Subtitle', name: 'subtitle', widget: 'string' }
-      - { label: 'Featured Image', name: 'image', widget: 'image' }
-      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductie tekst bovenaan de pagina' }
+      - { label: 'Titel', name: 'title', widget: 'string' }
+      - { label: 'Ondertitel', name: 'subtitle', widget: 'string' }
+      - { label: 'Hoofdafbeelding', name: 'image', widget: 'image' }
+      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductietekst bovenaan de pagina' }
+      - &fotos
+        label: "Foto's (carrousel)"
+        label_singular: 'foto'
+        name: 'fotos'
+        widget: 'list'
+        required: false
+        collapsed: false
+        hint: "De rij foto's op de pagina. Klik op toevoegen voor een nieuwe foto en versleep ze om de volgorde te veranderen. Zonder foto's is er geen carrousel."
+        field: { label: 'Foto', name: 'foto', widget: 'image' }
 
-      # Mijn Keuken Section
-      - label: 'Mijn Keuken'
+      - &mijn_keuken
+        label: 'Mijn keuken'
         name: 'mijn_keuken'
         widget: 'object'
         required: false
@@ -88,19 +63,49 @@ collections:
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
           - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
-      # Wat mag je verwachten Section
-      - label: 'Wat mag je verwachten'
+      - &wat_verwachten
+        label: 'Wat mag je verwachten'
         name: 'wat_verwachten'
         widget: 'object'
         required: false
         fields:
           - { label: 'Titel', name: 'title', widget: 'string', default: 'Wat mag je verwachten?' }
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Item 1', name: 'item1', widget: 'markdown', default: '3-gangen verrassingsmenu op basis van de seizoenen' }
-          - { label: 'Item 2', name: 'item2', widget: 'markdown', default: 'Opkuis van de keuken inbegrepen' }
-          - { label: 'Item 3', name: 'item3', widget: 'markdown', default: 'Basis formule voor 45 euro per persoon' }
+          - label: 'Puntjes'
+            label_singular: 'puntje'
+            name: 'items'
+            widget: 'list'
+            required: false
+            collapsed: false
+            field: { label: 'Puntje', name: 'item', widget: 'string' }
 
-      # Praktisch Section
+      - &prijsblokjes
+        label: 'Prijzen'
+        name: 'prijzen'
+        widget: 'object'
+        required: false
+        fields:
+          - { label: 'Titel', name: 'title', widget: 'string', default: 'Prijzen' }
+          - label: 'Prijsblokjes'
+            label_singular: 'prijsblokje'
+            name: 'blokken'
+            widget: 'list'
+            required: false
+            summary: '{{fields.title}} {{fields.price}}'
+            fields:
+              - { label: 'Titel', name: 'title', widget: 'string' }
+              - { label: 'Uren', name: 'hours', widget: 'string', required: false, hint: 'Bijvoorbeeld: 13u-17u' }
+              - { label: 'Prijs', name: 'price', widget: 'string', required: false, hint: 'Bijvoorbeeld: 60 euro pp' }
+              - { label: 'Titel boven de puntjes', name: 'list_title', widget: 'string', required: false, hint: 'Bijvoorbeeld: Inbegrepen:' }
+              - label: 'Puntjes'
+                label_singular: 'puntje'
+                name: 'items'
+                widget: 'list'
+                required: false
+                collapsed: false
+                field: { label: 'Puntje', name: 'item', widget: 'string' }
+          - { label: 'Opmerking onder de blokjes', name: 'note', widget: 'string', required: false, hint: 'Bijvoorbeeld: *optioneel' }
+
       - label: 'Praktisch'
         name: 'praktisch'
         widget: 'object'
@@ -110,43 +115,22 @@ collections:
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
           - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
-  # Aan Tafel in NEON - Special structured content
+  # Aan Tafel in neon
   - name: 'aan-tafel-in-neon-content'
-    label: 'Aan Tafel in NEON Content'
+    label: 'Pagina: Aan Tafel in neon'
     folder: 'src/data/markdown/aan-tafel-in-neon'
     create: false
+    delete: false
     slug: '{{slug}}'
-    editor:
-      preview: true
     fields:
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Subtitle', name: 'subtitle', widget: 'string' }
-      - { label: 'Featured Image', name: 'image', widget: 'image' }
-      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductie tekst bovenaan de pagina' }
+      - { label: 'Titel', name: 'title', widget: 'string' }
+      - { label: 'Ondertitel', name: 'subtitle', widget: 'string' }
+      - { label: 'Hoofdafbeelding', name: 'image', widget: 'image' }
+      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductietekst bovenaan de pagina' }
+      - *fotos
+      - *mijn_keuken
+      - *wat_verwachten
 
-      # Mijn Keuken Section
-      - label: 'Mijn Keuken'
-        name: 'mijn_keuken'
-        widget: 'object'
-        required: false
-        fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Mijn keuken' }
-          - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
-
-      # Wat mag je verwachten Section
-      - label: 'Wat mag je verwachten'
-        name: 'wat_verwachten'
-        widget: 'object'
-        required: false
-        fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Wat mag je verwachten?' }
-          - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Item 1', name: 'item1', widget: 'markdown', default: '3-gangen menu geïnspireerd door de producten van het moment' }
-          - { label: 'Item 2', name: 'item2', widget: 'markdown', default: 'Aperitief en aangepaste dranken' }
-          - { label: 'Item 3', name: 'item3', widget: 'markdown', default: 'Een lange tafel om samen te genieten van de avond' }
-
-      # Prijzen Section
       - label: 'Prijzen'
         name: 'prijzen'
         widget: 'object'
@@ -154,45 +138,43 @@ collections:
         fields:
           - { label: 'Titel', name: 'title', widget: 'string', default: 'Prijzen' }
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Menu Prijs', name: 'menu_price', widget: 'markdown', default: 'Menu = 50 euro per persoon' }
-          - { label: 'Dranken Beschrijving', name: 'drinks_description', widget: 'markdown', default: 'Er is een selectie aan lekkere (non-)alcoholische dranken aan schappelijke prijzen waaruit je de avond zelf kan kiezen.' }
+          - { label: 'Prijs van het menu', name: 'menu_price', widget: 'markdown' }
+          - { label: 'Tekst over de dranken', name: 'drinks_description', widget: 'markdown', required: false }
 
-      # Reserveren Section
-      - label: 'Reserveren'
+      - label: 'Praktisch / reserveren'
         name: 'reserveren'
         widget: 'object'
         required: false
         fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Reserveren' }
+          - { label: 'Titel', name: 'title', widget: 'string', default: 'Praktisch' }
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Beschrijving', name: 'description', widget: 'markdown', default: 'Reservaties kunnen van 8 tot 12 personen. Kijk in de agenda om een plaats te reserveren.' }
+          - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
-  # Workshops in Neon - Special structured content
+  # Workshop in neon
   - name: 'workshops-in-neon-content'
-    label: 'Workshops in Neon Content'
+    label: 'Pagina: Workshop in neon'
     folder: 'src/data/markdown/workshops-in-neon'
     create: false
+    delete: false
     slug: '{{slug}}'
-    editor:
-      preview: true
     fields:
       - { label: 'Activity Type', name: 'activity_type', widget: 'hidden', default: 'workshops-in-neon' }
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Subtitle', name: 'subtitle', widget: 'string' }
-      - { label: 'Featured Image', name: 'image', widget: 'image' }
-      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductie tekst bovenaan de pagina' }
+      - { label: 'Titel', name: 'title', widget: 'string' }
+      - { label: 'Ondertitel', name: 'subtitle', widget: 'string' }
+      - { label: 'Hoofdafbeelding', name: 'image', widget: 'image' }
+      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductietekst bovenaan de pagina' }
+      - *fotos
 
-      # Gallery Images (before Hoe ziet een Workshop eruit)
-      - label: 'Galerij Afbeeldingen'
+      - label: "Drie vaste foto's"
         name: 'gallery_images'
         widget: 'object'
         required: false
+        hint: "De drie foto's naast elkaar boven 'Hoe ziet een Workshop eruit?'"
         fields:
-          - { label: 'Afbeelding Links', name: 'image_left', widget: 'image', required: false }
-          - { label: 'Afbeelding Midden', name: 'image_center', widget: 'image', required: false }
-          - { label: 'Afbeelding Rechts', name: 'image_right', widget: 'image', required: false }
+          - { label: 'Foto links', name: 'image_left', widget: 'image', required: false }
+          - { label: 'Foto midden', name: 'image_center', widget: 'image', required: false }
+          - { label: 'Foto rechts', name: 'image_right', widget: 'image', required: false }
 
-      # Hoe ziet een Workshop eruit Section
       - label: 'Hoe ziet een Workshop eruit'
         name: 'hoe_ziet_uit'
         widget: 'object'
@@ -201,52 +183,35 @@ collections:
           - { label: 'Titel', name: 'title', widget: 'string', default: 'Hoe ziet een Workshop eruit?' }
           - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
-      # Voorwaarden Section
-      - label: 'Voorwaarden'
+      - *prijsblokjes
+
+      - &voorwaarden
+        label: 'Praktisch'
         name: 'voorwaarden'
         widget: 'object'
         required: false
         fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Voorwaarden' }
+          - { label: 'Titel', name: 'title', widget: 'string', default: 'Praktisch' }
           - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
           - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
-  # Catering op maat - Special structured content
+  # Catering op maat
   - name: 'catering-op-maat-content'
-    label: 'Catering op maat Content'
+    label: 'Pagina: Catering op maat'
     folder: 'src/data/markdown/catering-op-maat'
     create: false
+    delete: false
     slug: '{{slug}}'
-    editor:
-      preview: true
     fields:
       - { label: 'Activity Type', name: 'activity_type', widget: 'hidden', default: 'catering-op-maat' }
-      - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Subtitle', name: 'subtitle', widget: 'string' }
-      - { label: 'Featured Image', name: 'image', widget: 'image' }
-      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductie tekst bovenaan de pagina' }
+      - { label: 'Titel', name: 'title', widget: 'string' }
+      - { label: 'Ondertitel', name: 'subtitle', widget: 'string' }
+      - { label: 'Hoofdafbeelding', name: 'image', widget: 'image' }
+      - { label: 'Introductie', name: 'intro', widget: 'markdown', required: false, hint: 'Korte introductietekst bovenaan de pagina' }
+      - *fotos
+      - *mijn_keuken
+      - *voorwaarden
 
-      # Mijn Keuken Section
-      - label: 'Mijn Keuken'
-        name: 'mijn_keuken'
-        widget: 'object'
-        required: false
-        fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Mijn keuken' }
-          - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
-
-      # Voorwaarden Section
-      - label: 'Voorwaarden'
-        name: 'voorwaarden'
-        widget: 'object'
-        required: false
-        fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Voorwaarden' }
-          - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
-          - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
-
-      # Offerte aanvragen Section
       - label: 'Offerte aanvragen'
         name: 'offerte_aanvragen'
         widget: 'object'
@@ -255,3 +220,36 @@ collections:
           - { label: 'Titel', name: 'title', widget: 'string', default: 'Offerte aanvragen' }
           - { label: 'Beschrijving', name: 'description', widget: 'markdown' }
 
+  # About section on the home page
+  - name: 'about'
+    label: 'Startpagina: Over'
+    folder: 'src/data/markdown/about'
+    create: false
+    delete: false
+    slug: '{{slug}}'
+    fields:
+      # Intro Section (flat fields)
+      - { label: 'Titel 1', name: 'title', widget: 'string' }
+      - { label: 'Afbeelding 1', name: 'intro_image', widget: 'image', required: false }
+      - { label: 'Tekst 1', name: 'intro_content', widget: 'markdown' }
+
+      # Visie Section (flat fields)
+      - { label: 'Titel 2', name: 'visie_title', widget: 'string' }
+      - { label: 'Afbeelding 2', name: 'visie_image', widget: 'image', required: false }
+      - { label: 'Tekst 2', name: 'visie_content', widget: 'markdown' }
+
+      # Keuken Section (flat fields)
+      - { label: 'Titel 3', name: 'keuken_title', widget: 'string' }
+      - { label: 'Afbeelding 3', name: 'keuken_image', widget: 'image', required: false }
+      - { label: 'Tekst 3', name: 'keuken_content', widget: 'markdown' }
+
+  # Hero Banner Content
+  - name: 'banner'
+    label: 'Startpagina: Logo bovenaan'
+    folder: 'src/data/markdown/banner'
+    create: false
+    delete: false
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Titel', name: 'title', widget: 'string', hint: 'Alleen voor deze beheerpagina, niet zichtbaar op de website.' }
+      - { label: 'Logo', name: 'logo_image', widget: 'image' }
