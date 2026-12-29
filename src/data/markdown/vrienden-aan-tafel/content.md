@@ -7,7 +7,7 @@ intro: Een diner bij kaarslicht, samen gezellig aan de keukentafel of een
   tafel. Ik kom koken en verras jullie met een menu geïnspireerd op het moment.
 fotos:
   - ../../images/img-20250130-wa0022.jpg
-  - ../../images/20251004_211806.jpg
+  - ../../images/whatsapp-image-2026-12-29-at-13.24.18.jpeg
   - ../../images/img-20250419-wa0008.jpg
   - ../../images/20250817_194212.jpg
   - ../../images/img-20230618-wa0027.jpg
@@ -16,6 +16,7 @@ fotos:
   - ../../images/20241117_134650.jpg
   - ../../images/img-20230126-wa0006.jpg
   - ../../images/20260919_192038.jpg
+  - ../../images/20251004_211806.jpg
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.20-3-.jpeg
