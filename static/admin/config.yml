@@ -50,7 +50,7 @@ collections:
         widget: 'list'
         required: false
         collapsed: false
-        hint: "De rij foto's op de pagina. Klik op toevoegen voor een nieuwe foto en versleep ze om de volgorde te veranderen. Zonder foto's is er geen carrousel."
+        hint: "De rij foto's op de pagina. Klik op 'Voeg foto toe' voor een nieuwe foto en versleep ze om de volgorde te veranderen. Zonder foto's is er geen carrousel."
         field: { label: 'Foto', name: 'foto', widget: 'image' }
 
       - &mijn_keuken

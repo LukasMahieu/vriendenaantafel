@@ -56,7 +56,7 @@ dist/output.css         legacy, not referenced anywhere
 
 - `gatsby-source-filesystem` loads everything under `src/data/`. `gatsby-transformer-remark` turns `.md` into `MarkdownRemark` nodes, and `gatsby-transformer-sharp` turns frontmatter image paths into `childImageSharp`.
 - Components query with `useStaticQuery`, usually selecting one file by `fileAbsolutePath` regex (e.g. `/aan-tafel-in-neon/aan-tafel-in-neon.md$/`). The hero banner selects by `frontmatter.slug == "banner"`.
-- Most frontmatter fields hold **markdown strings** (intro, description, item1…), rendered with `<StyledMarkdown>`. Only the news body uses remark's `html`.
+- Most frontmatter fields hold **markdown strings** (intro, description, the `items` in lists…), rendered with `<StyledMarkdown>`. Only the news body uses remark's `html`.
 - **Adding or renaming a frontmatter field means changing three places**: `static/admin/config.yml` (so the CMS can edit it), the types in `gatsby-node.js`, and the page's GraphQL query. Without the type, the build breaks as soon as no markdown file has a value for the field. All fields can be empty or `null`, so guard for that in the component.
 - Booking calendars on the activity pages come from YouCanBook.me (`embed.ycb.me`, injected in a `useEffect`). Some booking links in news items point to Google Forms.
 
