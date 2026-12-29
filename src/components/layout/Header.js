@@ -109,7 +109,7 @@ const Header = () => {
           </li>
           <li>
             <a
-              href="/#nieuws"
+              href="/#evenementen"
               className="text-vat-purple hover:text-vat-yellow transition-colors duration-300 py-2 font-medium"
             >
               Evenementen
@@ -206,7 +206,7 @@ const Header = () => {
                 Over
               </a>
               <a
-                href="/#nieuws"
+                href="/#evenementen"
                 className="block py-2 text-vat-smalltext hover:text-vat-linktext transition-colors duration-300 font-vat_smalltext"
                 onClick={() => setIsMobileMenuOpen(false)}
               >

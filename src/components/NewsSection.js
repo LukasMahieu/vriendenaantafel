@@ -23,7 +23,7 @@ const NewsSection = () => {
       { threshold: 0.2 }
     );
 
-    const element = document.getElementById('nieuws');
+    const element = document.getElementById('evenementen');
     if (element) observer.observe(element);
 
     return () => {
@@ -123,7 +123,10 @@ const NewsSection = () => {
   const sideBySide = Boolean(popupImage) && imageRatio <= 1.2;
 
   return (
-    <section id="nieuws" className="pt-48 pb-32 bg-white scroll-mt-24">
+    <section id="evenementen" className="relative pt-48 pb-32 bg-white scroll-mt-24">
+      {/* Old address of this section, so links to /#nieuws that were shared before keep working */}
+      <span id="nieuws" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
+
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}

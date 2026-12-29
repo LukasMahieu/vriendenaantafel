@@ -4,7 +4,7 @@ intro_content: Aan Tafel is een kookatelier gevestigd in het creatief atelier
   [neon ](https://www.deneon.be/)te Mechelen. Er gebeuren diners en workshops
   voor groepen, maar ook een diner aan huis of catering is mogelijk. Daarnaast
   gaan er geregeld evenementen door waar je kan langskomen. Kijk bij
-  [evenementen](https://www.komaantafel.be/#nieuws) of op
+  [evenementen](https://www.komaantafel.be/#evenementen) of op
   [instagram](https://www.instagram.com/kom.aan.tafel/) voor de laatste updates.
 date: 2024-08-30
 title: Concept
