@@ -7,7 +7,13 @@ intro: H﻿et kookatelier van Aan Tafel maakt deel uit van het creatief atelier
   gevuld zijn met werken van een van de artiesten van
   [neon](https://www.deneon.be/) of gastartiesten. Zo krijgt de eetervaring een
   extra dimensie.
-fotos: []
+fotos:
+  - ../../images/20260531_161146.jpg
+  - ../../images/20260531_143353.jpg
+  - ../../images/whatsapp-image-2026-12-29-at-13.27.05-3-.jpeg
+  - ../../images/pxl_20261125_142229318.jpg
+  - ../../images/whatsapp-image-2026-12-29-at-13.27.05-1-.jpeg
+  - ../../images/20251103_185655.jpg
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.18-1-.jpeg
