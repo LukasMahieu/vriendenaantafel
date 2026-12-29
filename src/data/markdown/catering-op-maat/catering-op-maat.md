@@ -14,6 +14,8 @@ fotos:
   - ../../images/img_2597.jpg
   - ../../images/20260815_200750.jpg
   - ../../images/pxl_20261215_194835320.jpg
+  - ../../images/20260124_170955.jpg
+  - ../../images/20251129_101948.jpg
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.18.jpeg
