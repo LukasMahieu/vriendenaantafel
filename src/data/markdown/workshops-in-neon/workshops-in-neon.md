@@ -7,7 +7,13 @@ intro: Leer je graag al doende? Wil je graag tips en tricks krijgen om zonder
   moeite smaakbommen op tafel te zetten met wat je voorhanden hebt? Eet je ook
   graag en hou je van gezellige ongedwongenheid? Dan is een workshop bij Aan
   Tafel ongetwijfeld iets voor jou!
-fotos: []
+fotos:
+  - ../../images/20260419_172017.jpg
+  - ../../images/whatsapp-image-2026-12-29-at-12.29.23.jpeg
+  - ../../images/20260610_215240.jpg
+  - ../../images/20260804_203534.jpg
+  - ../../images/20261010_173928.jpg
+  - ../../images/whatsapp-image-2026-12-29-at-12.29.23-1-.jpeg
 gallery_images:
   image_left: ../../images/bart-lenaerts-aan-tafel-34.jpg
   image_center: ../../images/bart-lenaerts-aan-tafel-25.jpg
