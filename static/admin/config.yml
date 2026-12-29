@@ -26,7 +26,7 @@ collections:
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
     fields:
       - { label: 'Titel', name: 'title', widget: 'string' }
-      - { label: 'Geplaatst op', name: 'date', widget: 'datetime', hint: 'De datum waarop je dit bericht plaatst, niet de datum van het evenement.' }
+      - { label: 'Geplaatst op', name: 'date', widget: 'datetime', default: '{{now}}', hint: 'De datum waarop je dit bericht plaatst, niet de datum van het evenement.' }
       - { label: 'Samenvatting', name: 'summary', widget: 'text', hint: 'Korte tekst op het blokje. Na ongeveer 100 tekens wordt de tekst afgekort.' }
       - { label: 'Afbeelding', name: 'image', widget: 'image', required: false }
       - { label: 'Tekst', name: 'body', widget: 'markdown', hint: 'De volledige tekst in de pop-up.' }
