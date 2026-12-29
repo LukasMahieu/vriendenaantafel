@@ -2,6 +2,18 @@
 // content itself, and emptying the last filled-in optional field in the CMS breaks the build.
 // Every frontmatter field that a page or component queries should be listed here.
 exports.createSchemaCustomization = ({ actions }) => {
+  // The CMS stores a list item that was added but left empty as null, which
+  // fileByRelativePath cannot handle. This drops those items first.
+  actions.createFieldExtension({
+    name: 'withoutEmptyItems',
+    extend: () => ({
+      resolve: async (source, args, context, info) => {
+        const items = await context.defaultFieldResolver(source, args, context, info);
+        return Array.isArray(items) ? items.filter(Boolean) : null;
+      },
+    }),
+  });
+
   actions.createTypes(`
     type MarkdownRemark implements Node {
       frontmatter: MarkdownRemarkFrontmatter
@@ -29,7 +41,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       activity_type: String
       subtitle: String
       intro: String
-      fotos: [File] @fileByRelativePath
+      fotos: [File] @withoutEmptyItems @fileByRelativePath
       gallery_images: ActivityGallery
       mijn_keuken: ActivitySection
       wat_verwachten: ActivitySection

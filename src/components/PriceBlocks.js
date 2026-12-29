@@ -10,7 +10,10 @@ const gridClasses = (count) => {
  * Price cards side by side, filled in through the CMS (`prijzen` on the activity pages).
  */
 const PriceBlocks = ({ prices }) => {
-  const blocks = (prices?.blokken || []).filter(Boolean);
+  // Skip cards that were added in the CMS but left empty
+  const blocks = (prices?.blokken || []).filter(
+    (block) => block && (block.title || block.price || block.items?.some(Boolean))
+  );
   if (blocks.length === 0) return null;
 
   return (

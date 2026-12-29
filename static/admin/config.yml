@@ -51,7 +51,7 @@ collections:
         required: false
         collapsed: false
         hint: "De rij foto's op de pagina. Klik op 'Voeg foto toe' voor een nieuwe foto en versleep ze om de volgorde te veranderen. Zonder foto's is er geen carrousel."
-        field: { label: 'Foto', name: 'foto', widget: 'image' }
+        field: { label: 'Foto', name: 'foto', widget: 'image', required: false }
 
       - &mijn_keuken
         label: 'Mijn keuken'
@@ -77,7 +77,7 @@ collections:
             widget: 'list'
             required: false
             collapsed: false
-            field: { label: 'Puntje', name: 'item', widget: 'string' }
+            field: { label: 'Puntje', name: 'item', widget: 'string', required: false }
 
       - &prijsblokjes
         label: 'Prijzen'
@@ -85,7 +85,7 @@ collections:
         widget: 'object'
         required: false
         fields:
-          - { label: 'Titel', name: 'title', widget: 'string', default: 'Prijzen' }
+          - { label: 'Titel', name: 'title', widget: 'string', required: false, default: 'Prijzen' }
           - label: 'Prijsblokjes'
             label_singular: 'prijsblokje'
             name: 'blokken'
@@ -93,7 +93,7 @@ collections:
             required: false
             summary: '{{fields.title}} {{fields.price}}'
             fields:
-              - { label: 'Titel', name: 'title', widget: 'string' }
+              - { label: 'Titel', name: 'title', widget: 'string', required: false }
               - { label: 'Uren', name: 'hours', widget: 'string', required: false, hint: 'Bijvoorbeeld: 13u-17u' }
               - { label: 'Prijs', name: 'price', widget: 'string', required: false, hint: 'Bijvoorbeeld: 60 euro pp' }
               - { label: 'Titel boven de puntjes', name: 'list_title', widget: 'string', required: false, hint: 'Bijvoorbeeld: Inbegrepen:' }
@@ -103,7 +103,7 @@ collections:
                 widget: 'list'
                 required: false
                 collapsed: false
-                field: { label: 'Puntje', name: 'item', widget: 'string' }
+                field: { label: 'Puntje', name: 'item', widget: 'string', required: false }
           - { label: 'Opmerking onder de blokjes', name: 'note', widget: 'string', required: false, hint: 'Bijvoorbeeld: *optioneel' }
 
       - label: 'Praktisch'
