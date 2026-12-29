@@ -13,7 +13,6 @@ fotos:
   - ../../images/whatsapp-image-2026-12-29-at-13.27.05-3-.jpeg
   - ../../images/pxl_20261125_142229318.jpg
   - ../../images/whatsapp-image-2026-12-29-at-13.27.05-1-.jpeg
-  - ../../images/20251103_185655.jpg
 mijn_keuken:
   title: Mijn keuken
   image: ../../images/whatsapp-image-2025-09-27-at-00.13.18-1-.jpeg
