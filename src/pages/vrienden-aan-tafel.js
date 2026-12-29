@@ -5,6 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 import PhotoCarousel from '../components/PhotoCarousel';
+import GiftCard from '../components/GiftCard';
 import PriceBlocks from '../components/PriceBlocks';
 
 export default function VriendenAanTafel({ location }) {
@@ -297,6 +298,9 @@ export default function VriendenAanTafel({ location }) {
               </div>
             </div>
           )}
+
+          {/* Cadeaubon */}
+          <GiftCard />
 
         </div>
       </div>

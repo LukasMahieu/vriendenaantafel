@@ -5,6 +5,7 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import StyledMarkdown from '../components/StyledMarkdown';
 import PhotoCarousel from '../components/PhotoCarousel';
+import GiftCard from '../components/GiftCard';
 
 export default function AanTafelInNeon({ location }) {
   // Query for structured CMS content
@@ -329,6 +330,9 @@ export default function AanTafelInNeon({ location }) {
               </div>
             </div>
           )}
+
+          {/* Cadeaubon */}
+          <GiftCard />
 
         </div>
       </div>
