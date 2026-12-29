@@ -1,3 +1,5 @@
+const sharp = require('gatsby-plugin-sharp/safe-sharp');
+
 // Explicit types for the CMS content. Without these, Gatsby derives the fields from the
 // content itself, and emptying the last filled-in optional field in the CMS breaks the build.
 // Every frontmatter field that a page or component queries should be listed here.
@@ -85,4 +87,30 @@ exports.createSchemaCustomization = ({ actions }) => {
       items: [String]
     }
   `);
+};
+
+// Phones store portrait photos as landscape files with a "rotate me" flag (EXIF orientation 5-8).
+// gatsby-plugin-sharp rotates the pixels but calculates the frame from the unrotated size, which
+// crops the photo to landscape. For those photos this passes the real proportions along.
+exports.createResolvers = ({ createResolvers, getNode }) => {
+  createResolvers({
+    ImageSharp: {
+      gatsbyImageData: {
+        resolve: async (source, args, context, info) => {
+          const resolveWith = (imageArgs) => info.originalResolver(source, imageArgs, context, info);
+          if ((args.width && args.height) || args.aspectRatio) return resolveWith(args);
+
+          const file = getNode(source.parent);
+          const { width, height, orientation } = await sharp(file.absolutePath).metadata();
+          if (!orientation || orientation < 5) return resolveWith(args);
+
+          // Stored width and height are swapped compared to what people see
+          const ratio = height / width;
+          if (args.width) return resolveWith({ ...args, height: Math.round(args.width / ratio) });
+          if (args.height) return resolveWith({ ...args, width: Math.round(args.height * ratio) });
+          return resolveWith({ ...args, aspectRatio: ratio });
+        },
+      },
+    },
+  });
 };
