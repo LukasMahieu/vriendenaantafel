@@ -6,6 +6,7 @@ import HeroBanner from '../components/HeroBanner';
 import ActivityIconsSimple from '../components/ActivityIconsSimple';
 import AboutSection from '../components/AboutSection';
 import NewsSection from '../components/NewsSection';
+import GiftCard from '../components/GiftCard';
 import ContactSection from '../components/ContactSection';
 
 // Structured data for Google (local business info). The address is the
@@ -108,6 +109,13 @@ export default function Index({ location }) {
 
       {/* News Section */}
       <NewsSection />
+
+      {/* Cadeaubon */}
+      <div className="bg-white py-20">
+        <div className="container mx-auto px-4">
+          <GiftCard title="Geef Aan Tafel cadeau" />
+        </div>
+      </div>
 
       {/* Contact Section */}
       <ContactSection />

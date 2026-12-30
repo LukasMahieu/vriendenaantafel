@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import NewsletterPopup, { NEWSLETTER_URL } from './NewsletterPopup';
-import { GiftCardContact } from './GiftCard';
 
 const ContactSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -129,9 +128,6 @@ const ContactSection = () => {
                     Schrijf je in
                   </a>
                 </div>
-
-                {/* Gift card */}
-                <GiftCardContact />
 
               </div>
             </div>
