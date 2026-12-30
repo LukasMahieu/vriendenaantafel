@@ -113,7 +113,7 @@ export default function Index({ location }) {
       {/* Cadeaubon */}
       <div className="bg-white py-20">
         <div className="container mx-auto px-4">
-          <GiftCard title="Geef Aan Tafel cadeau" />
+          <GiftCard />
         </div>
       </div>
 
